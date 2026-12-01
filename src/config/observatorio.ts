@@ -29,8 +29,19 @@ export const contact = {
 export const asociacion = {
   name: "Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social",
   acronym: "ASDTSS",
-  url: "https://asociacion-mansueti.vercel.app", // ASDTSS website (Project 2)
+  // Page about the ASDTSS on this site (SEO brief 2026-12-01). Internal path, so links stay on this domain.
+  url: "/asociacion",
   facebook: "https://www.facebook.com/ASDTSS",
+  // Official ASDTSS profiles for the Organization JSON-LD (`sameAs`) and the /asociacion page.
+  // TODO: paste each official URL; empty entries are left out of the page and the JSON-LD.
+  sameAs: {
+    facebook: "https://www.facebook.com/ASDTSS",
+    instagram: "", // TODO: Instagram de la ASDTSS
+    linkedin: "", // TODO: LinkedIn de la ASDTSS
+    x: "", // TODO: X (Twitter) de la ASDTSS
+    youtube: "", // TODO: YouTube de la ASDTSS
+  },
+  // TODO: confirm the ASDTSS uses the same contacts as the Observatorio (`contact` above). If not, add its own here.
 };
 
 // Only confirmed profiles. Add Instagram here when the client sends the link.

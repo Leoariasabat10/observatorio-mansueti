@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { asociacion, observatorio } from "@/config/observatorio";
+import { fundadores } from "@/content/asdtss";
+import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
   title: "Trayectoria",
@@ -8,20 +11,6 @@ export const metadata: Metadata = {
   alternates: { canonical: "/trayectoria" },
 };
 
-// Fuente: acta fundacional de la ASDTSS (public/trayectoria/acta-fundacional.webp), Asunción, 20 de agosto de 2026.
-// Los nombres respetan la escritura de cada apartado del acta. Grafías por revisar (REVISIÓN EDITORIAL):
-//  - Bolivia: «Alfredo Menacho» (delegados) vs. «Manfredo Menacho» (Junta Ejecutiva).
-//  - Perú: en el acta «José» aparece tachado ante «Luis Serrano»; se muestra «Luis Serrano».
-type Miembro = { nombre: string; cargo?: string };
-const fundadores: { pais: string; miembros: Miembro[] }[] = [
-  { pais: "Argentina", miembros: [{ nombre: "Mauricio César Arese", cargo: "Presidente" }, { nombre: "Adriana Micale" }, { nombre: "Carlos Toselli" }] },
-  { pais: "Bolivia", miembros: [{ nombre: "Alfredo Menacho" }, { nombre: "Manfredo Menacho", cargo: "Secretario general" }, { nombre: "Sonia Bellot" }] },
-  { pais: "Brasil", miembros: [{ nombre: "Luciana Aboim" }, { nombre: "Tatiana Fiore" }, { nombre: "Domingos Savios Zainaghi", cargo: "Vicepresidente" }] },
-  { pais: "Colombia", miembros: [{ nombre: "Juana María Montenegro Cantillo", cargo: "Vicepresidenta" }, { nombre: "Yaneth Vargas Sandoval" }] },
-  { pais: "Ecuador", miembros: [{ nombre: "Pedro Cruz", cargo: "Vocal 1" }, { nombre: "Ivonne Núñez" }] },
-  { pais: "Paraguay", miembros: [{ nombre: "Rocío Penayo" }, { nombre: "César Bernal", cargo: "Vocal 2" }, { nombre: "Eduardo Pérez Avid" }] },
-  { pais: "Perú", miembros: [{ nombre: "Luis Serrano", cargo: "Tesorero" }, { nombre: "Ángel Delgado de la Matta" }] },
-];
 
 const CRED = "Archivo institucional; autoría por confirmar.";
 // Los pies de foto solo repiten lo que se lee en las propias imágenes (pantallas y carteles).
@@ -52,6 +41,7 @@ function Foto({ f, prioridad = false }: { f: (typeof galeria)[number]; prioridad
 export default function Trayectoria() {
   return (
     <>
+      <Migas ruta={[["Trayectoria", "/trayectoria"]]} />
       <section aria-labelledby="trayectoria-titulo" className="graticula border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-8 lg:pt-24 lg:pb-16">
           <h1 id="trayectoria-titulo" className="font-display text-[clamp(3rem,8.6vw,6rem)] leading-[0.9] tracking-[-0.025em] text-balance text-navy lg:col-span-8">
@@ -72,7 +62,7 @@ export default function Trayectoria() {
             </h2>
             <div className="prosa mt-8 max-w-[38em]">
               <p>
-                El Observatorio forma parte de la {asociacion.name} «{observatorio.honoree}» ({asociacion.acronym}), un esfuerzo de colaboración regional dedicado al estudio del derecho del trabajo y la seguridad social.
+                El Observatorio forma parte de la <Link href={asociacion.url}>{asociacion.name} «{observatorio.honoree}» ({asociacion.acronym})</Link>, un esfuerzo de colaboración regional dedicado al estudio del derecho del trabajo y la seguridad social.
               </p>
               <p>
                 Según el acta fundacional, el 20 de agosto de 2026, a las 14:00, en Asunción, Paraguay, se reunieron los delegados de los países sudamericanos de la Asociación Iberoamericana del Trabajo y de la Seguridad Social «Guillermo Cabanellas» para conformar la nueva asociación. La reunión fue presidida por Eduardo Pérez Avid, presidente de esa asociación iberoamericana.

@@ -81,9 +81,9 @@ export function Footer() {
           </address>
           <h2 className={`${heading} mt-10`}>Entidad matriz</h2>
           <p className="mt-4 text-sm leading-relaxed text-paper/80">
-            <a href={asociacion.url} target="_blank" rel="noopener" className={`${link} underline underline-offset-4`}>
+            <Link href={asociacion.url} className={`${link} underline underline-offset-4`}>
               {asociacion.name}
-            </a>
+            </Link>
             <span className="mt-1 block">
               <a href={asociacion.facebook} target="_blank" rel="noopener" className={link}>Facebook de la {asociacion.acronym}</a>
             </span>

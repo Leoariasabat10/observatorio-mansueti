@@ -9,6 +9,7 @@ import { categoriaPorSlug, fechaPublicacion, tamano } from "@/lib/categorias";
 import { ejePorSlug } from "@/lib/ejes";
 import { getPublicacion, getPublicaciones, type Publicacion } from "@/lib/publicaciones";
 import { EjemploTag, EjeTag } from "@/components/webinar/Etiquetas";
+import { Migas } from "@/components/ui/Migas";
 
 export function generateStaticParams() {
   const slugs = getPublicaciones().map((p) => ({ slug: p.slug }));
@@ -60,6 +61,7 @@ export default async function PublicacionPage({ params }: PageProps<"/publicacio
 
   return (
     <article>
+      <Migas ruta={[["Publicaciones y Boletines", "/publicaciones"], [p.titulo, `/publicaciones/${p.slug}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(p)).replace(/</g, "\\u003c") }} />
 
       <header className="border-b border-rule bg-card">

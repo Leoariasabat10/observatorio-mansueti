@@ -6,6 +6,7 @@ import { categorias, fechaPublicacion, tamano } from "@/lib/categorias";
 import { resumenesPublicaciones } from "@/lib/publicaciones";
 import { CatalogoPublicaciones } from "@/components/publicacion/CatalogoPublicaciones";
 import { EjemploTag, EjeTag } from "@/components/webinar/Etiquetas";
+import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
   title: "Publicaciones y Boletines",
@@ -21,6 +22,7 @@ export default function Publicaciones() {
 
   return (
     <>
+      <Migas ruta={[["Publicaciones y Boletines", "/publicaciones"]]} />
       <section aria-labelledby="publicaciones-titulo" className="border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-24 lg:pb-16">
           <div className="lg:col-span-7">

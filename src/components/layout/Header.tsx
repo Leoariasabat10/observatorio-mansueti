@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
+import { Menu, MessageCircle, X } from "lucide-react";
 import { asociacion, contact, nav, navSecciones, observatorio } from "@/config/observatorio";
 import { Mark } from "@/components/brand/Mark";
 
@@ -25,10 +25,9 @@ export function Header() {
     <>
       <div className="hidden bg-navy-deep text-paper/80 md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center px-8 text-xs">
-          <a href={asociacion.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
+          <Link href={asociacion.url} className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
             Una iniciativa de la {asociacion.name} ({asociacion.acronym})
-            <ArrowUpRight className="size-3" aria-hidden />
-          </a>
+          </Link>
         </div>
       </div>
       <header style={{ viewTransitionName: "site-header" }} className="sticky top-0 z-40 border-b border-rule bg-card/95 backdrop-blur" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
@@ -105,10 +104,9 @@ export function Header() {
               <MessageCircle className="size-4" aria-hidden />
               Escribir por WhatsApp
             </a>
-            <a href={asociacion.url} target="_blank" rel="noopener" className="flex items-center gap-1.5 text-xs text-muted">
+            <Link href={asociacion.url} className="flex items-center gap-1.5 text-xs text-muted">
               Una iniciativa de la {asociacion.acronym}
-              <ArrowUpRight className="size-3" aria-hidden />
-            </a>
+            </Link>
           </div>
         </nav>
       </header>

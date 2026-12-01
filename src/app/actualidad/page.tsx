@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { resumenesActualidad, VISTA_PREVIA } from "@/lib/actualidad";
 import { fechaPublicacion } from "@/lib/categorias";
 import { ListaActualidad } from "@/components/actualidad/ListaActualidad";
+import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
   title: "Actualidad",
@@ -15,6 +16,7 @@ export default function Actualidad() {
   const desde = novedades.at(-1)?.fecha;
   return (
     <>
+      <Migas ruta={[["Actualidad", "/actualidad"]]} />
       <section aria-labelledby="actualidad-titulo" className="graticula border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-8 lg:pt-24 lg:pb-16">
           <h1 id="actualidad-titulo" className="font-display text-[clamp(3rem,8.6vw,6rem)] leading-[0.9] tracking-[-0.025em] text-balance text-navy lg:col-span-8">

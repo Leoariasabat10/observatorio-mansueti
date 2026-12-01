@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getEdiciones } from "@/lib/latitud";
 import { EdicionVista, Masthead, SinEdiciones } from "@/components/latitud/Edicion";
+import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
   title: "Latitud Sudamericana: Pensamiento Jurídico",
@@ -12,6 +13,7 @@ export default function Latitud() {
   const [ultima, ...anteriores] = getEdiciones();
   return (
     <>
+      <Migas ruta={[["Latitud Sudamericana", "/latitud-sudamericana"]]} />
       <Masthead />
       {ultima ? <EdicionVista e={ultima} otras={anteriores} /> : <SinEdiciones />}
     </>

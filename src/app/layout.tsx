@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
   description: observatorio.mission,
   openGraph: { type: "website", locale: "es_CO", siteName: observatorio.shortName },
+  twitter: { card: "summary_large_image" },
+  // Google Search Console tag: the code goes in site.config.ts (googleVerification), not here.
+  verification: siteConfig.googleVerification ? { google: siteConfig.googleVerification } : undefined,
 };
 
 export const viewport: Viewport = {

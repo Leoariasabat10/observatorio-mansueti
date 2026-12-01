@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, ChartLine, Mail, MessageCircle, Scale, Users } from "lucide-react";
 import ambitos from "@/content/ambitos.json";
@@ -22,7 +23,13 @@ import mensaje from "@/content/video-mensaje.json";
 const fechaCorta = (iso: string) =>
   new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
-const iconosAmbito = { legislacion: Scale, empleo: ChartLine, colectivo: Users };
+export const metadata: Metadata = {
+  // 159 characters: full name + acronym of the parent entity, in the result snippet.
+  description: `Observatorio de la ${asociacion.name} (${asociacion.acronym}): análisis, investigación y formación laboral en Sudamérica.`,
+  alternates: { canonical: "/" },
+};
+
+const iconosAmbito ={ legislacion: Scale, empleo: ChartLine, colectivo: Users };
 
 const organizacion = {
   "@context": "https://schema.org",
@@ -37,8 +44,20 @@ const organizacion = {
     "@type": "PostalAddress",
     addressCountry: "CO",
   },
-  parentOrganization: { "@type": "Organization", name: asociacion.name, alternateName: asociacion.acronym, url: asociacion.url },
+  // Same @id as the EducationalOrganization on /asociacion: Google joins both into one entity.
+  parentOrganization: { "@type": "EducationalOrganization", "@id": `${siteConfig.url}${asociacion.url}#organizacion`, name: asociacion.name, alternateName: asociacion.acronym, url: `${siteConfig.url}${asociacion.url}` },
   sameAs: [...social.map((s) => s.href), asociacion.facebook],
+};
+
+// Site name shown by Google above the result. No SearchAction: the site has no search page.
+const sitioWeb = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: observatorio.shortName,
+  alternateName: [observatorio.name, `${asociacion.name} (${asociacion.acronym})`],
+  url: `${siteConfig.url}/`,
+  inLanguage: "es",
+  publisher: { "@id": `${siteConfig.url}${asociacion.url}#organizacion` },
 };
 
 const videoMensaje = {
@@ -67,6 +86,7 @@ export default function Inicio() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizacion).replace(/</g, "\\u003c") }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sitioWeb).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoMensaje).replace(/</g, "\\u003c") }} />
 
       {/* While a session is upcoming or live, it is the first thing a visitor sees (join, share). */}
@@ -312,7 +332,7 @@ export default function Inicio() {
           <div className="lg:col-span-7">
             <div className="revelar max-w-[36em] space-y-5 text-[1.0625rem] leading-relaxed text-navy">
               <p>
-                El Observatorio de la {asociacion.name} sigue los eventos, debates y decisiones que marcan el mundo del trabajo en Latinoamérica y en
+                El Observatorio de la <Link href={asociacion.url} className="underline decoration-gold underline-offset-4 hover:text-blue">{asociacion.name}</Link> sigue los eventos, debates y decisiones que marcan el mundo del trabajo en Latinoamérica y en
                 Colombia, y los registra en una bitácora abierta.
               </p>
               <p className="text-muted">

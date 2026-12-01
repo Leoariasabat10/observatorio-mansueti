@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEdiciones } from "@/lib/latitud";
 import { EdicionVista, Masthead } from "@/components/latitud/Edicion";
+import { Migas } from "@/components/ui/Migas";
 
 export function generateStaticParams() {
   const todas = getEdiciones();
@@ -23,6 +24,7 @@ export default async function Edicion({ params }: PageProps<"/latitud-sudamerica
   if (!e) notFound();
   return (
     <>
+      <Migas ruta={[["Latitud Sudamericana", "/latitud-sudamericana"], [e.etiqueta, `/latitud-sudamericana/${e.slug}`]]} />
       <Masthead nombre={e.etiqueta} />
       <EdicionVista e={e} otras={todas.filter((x) => x !== e)} />
     </>

@@ -16,6 +16,7 @@ import { CopiarEnlace } from "@/components/webinar/CopiarEnlace";
 import { EjemploTag, EjeTag } from "@/components/webinar/Etiquetas";
 import { HoraLocal } from "@/components/webinar/HoraLocal";
 import { PanelEstado } from "@/components/webinar/PanelEstado";
+import { Migas } from "@/components/ui/Migas";
 
 export function generateStaticParams() {
   return getWebinars().map((w) => ({ slug: w.slug }));
@@ -79,6 +80,7 @@ export default async function WebinarPage({ params }: PageProps<"/programa-acade
 
   return (
     <article>
+      <Migas ruta={[["Programa académico", "/programa-academico"], [w.titulo, `/programa-academico/${w.slug}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(w)).replace(/</g, "\\u003c") }} />
 
       <header className="border-b border-rule bg-card">

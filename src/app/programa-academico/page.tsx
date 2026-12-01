@@ -5,6 +5,7 @@ import { BUILD_NOW, resumenes } from "@/lib/content";
 import { ExploradorWebinars } from "@/components/webinar/ExploradorWebinars";
 import { ProgramaEnCifras } from "@/components/webinar/ProgramaEnCifras";
 import { WebinarDestacado } from "@/components/webinar/WebinarDestacado";
+import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
   title: "Programa académico",
@@ -20,6 +21,7 @@ export default function ProgramaAcademico() {
 
   return (
     <>
+      <Migas ruta={[["Programa académico", "/programa-academico"]]} />
       <section aria-labelledby="programa-titulo" className="border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 pt-16 pb-14 sm:pt-24 lg:grid-cols-12 lg:gap-10 lg:px-8 lg:pt-32 lg:pb-20">
           <div className="lg:col-span-8">

@@ -10,6 +10,7 @@ import { fechaPublicacion } from "@/lib/categorias";
 import { ejePorSlug } from "@/lib/ejes";
 import { paises } from "@/lib/paises";
 import { EjemploTag, EjeTag, EventoRealizadoTag } from "@/components/webinar/Etiquetas";
+import { Migas } from "@/components/ui/Migas";
 
 export function generateStaticParams() {
   const todas = getActualidad();
@@ -68,6 +69,7 @@ export default async function NovedadPage({ params }: PageProps<"/actualidad/[sl
 
   return (
     <article>
+      <Migas ruta={[["Actualidad", "/actualidad"], [n.titulo, `/actualidad/${n.slug}`]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <header className="border-b border-rule bg-card">
         <div className="mx-auto max-w-7xl px-5 pt-8 lg:px-8">
