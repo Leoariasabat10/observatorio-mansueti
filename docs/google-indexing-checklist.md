@@ -1,5 +1,7 @@
 # Indexación en Google: pasos para hoy
 
+> **Estado al 2 de diciembre de 2026 (hecho por la agencia):** propiedad de tipo Dominio verificada en Search Console por DNS (registro TXT en Spaceship); `sitemap.xml` enviado y en estado «Correcto», con 39 páginas; indexación solicitada para las 8 URL de la lista de abajo (la portada ya estaba indexada); sitio importado en Bing Webmaster Tools, con el sitemap en proceso. Evidencias: `docs/capturas/2026-12-02/seo/`. Pendiente: que la ASDTSS enlace el sitio desde su Facebook (ver `docs/mensaje-cliente-facebook.md`) y agregar a la clienta como propietaria en Search Console (Ajustes → Usuarios y permisos).
+
 Dominio: https://asociacionsudamericanaderechodeltrabajoydelaseguridadsocial.com (sin `www`: con `www` el nombre pasa los 64 caracteres que admite un certificado SSL, así que esa versión no existe).
 
 Ya está hecho en el código: canónicas por página, `sitemap.xml`, `robots.txt` que permite todo salvo `/admin`, JSON-LD (Organization, EducationalOrganization, WebSite, BreadcrumbList, Event, Article/ScholarlyArticle, VideoObject), Open Graph y una redirección 301 desde `observatorio-mansueti.vercel.app`.
