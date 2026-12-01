@@ -46,8 +46,9 @@ const organizacion = {
     addressCountry: "CO",
   },
   // Same @id as the EducationalOrganization on /asociacion: Google joins both into one entity.
-  parentOrganization: { "@type": "EducationalOrganization", "@id": `${siteConfig.url}${asociacion.url}#organizacion`, name: asociacion.name, alternateName: asociacion.acronym, url: `${siteConfig.url}${asociacion.url}` },
-  sameAs: [...social.map((s) => s.href), asociacion.facebook],
+  parentOrganization: { "@type": "EducationalOrganization", "@id": `${siteConfig.url}${asociacion.url}#organizacion`, name: asociacion.name, alternateName: asociacion.acronym, url: `${siteConfig.url}${asociacion.url}`, sameAs: Object.values(asociacion.sameAs) },
+  // Only the Observatorio's own profiles here; the ASDTSS Facebook belongs to the parent entity above.
+  sameAs: social.map((s) => s.href),
 };
 
 // Site name shown by Google above the result. No SearchAction: the site has no search page.
