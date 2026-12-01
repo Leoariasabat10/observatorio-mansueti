@@ -4,6 +4,7 @@ import { getWebinars } from "@/lib/content";
 import { getEdiciones } from "@/lib/latitud";
 import { getActualidad } from "@/lib/actualidad";
 import { getPublicaciones } from "@/lib/publicaciones";
+import { paisesConContenido } from "@/lib/por-pais";
 
 export const dynamic = "force-static";
 
@@ -12,6 +13,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${siteConfig.url}/`, priority: 1 },
     { url: `${siteConfig.url}/asociacion`, priority: 0.9 },
+    { url: `${siteConfig.url}/paises`, priority: 0.9 },
+    ...paisesConContenido().map((p) => ({ url: `${siteConfig.url}/paises/${p.slug}`, priority: 0.7 })),
     { url: `${siteConfig.url}/programa-academico`, priority: 0.9 },
     { url: `${siteConfig.url}/trayectoria`, priority: 0.8 },
     { url: `${siteConfig.url}/agenda-laboral-internacional`, priority: 0.8 },

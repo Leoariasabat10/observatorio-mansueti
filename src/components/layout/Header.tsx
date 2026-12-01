@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
-import { asociacion, contact, nav, navSecciones, observatorio } from "@/config/observatorio";
+import { asociacion, contact, nav, navRapida, navSecciones, observatorio } from "@/config/observatorio";
 import { Mark } from "@/components/brand/Mark";
 
 export function Header() {
@@ -77,6 +77,18 @@ export function Header() {
           </button>
         </div>
 
+        <nav aria-label="Accesos rápidos" hidden={open} className="border-t border-rule bg-paper lg:hidden">
+          <ul className="pills mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-2">
+            {navRapida.map((item) => (
+              <li key={item.href} className="shrink-0">
+                <Link href={item.href} aria-current={current(item.href)} className="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 text-sm font-semibold whitespace-nowrap text-navy aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <nav aria-label="Secciones editoriales" className="hidden border-t border-rule bg-paper lg:block">
           <ul className="mx-auto flex max-w-7xl items-center gap-10 px-8 whitespace-nowrap">
             {navSecciones.map((item) => (
@@ -90,23 +102,28 @@ export function Header() {
         </nav>
 
         <nav id="menu-movil" aria-label="Menú móvil" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-rule bg-card lg:hidden">
-          <ul className="mx-auto max-w-7xl px-5">
-            {[...nav, ...navSecciones].map((item) => (
-              <li key={item.href} className="border-b border-rule">
-                <Link href={item.href} aria-current={current(item.href)} className="block py-4 font-display text-3xl text-navy aria-[current=page]:text-blue">
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {[
+            { titulo: "Secciones", items: navSecciones },
+            { titulo: "Observatorio", items: [...nav.filter((i) => i.href !== "#contacto").map((i) => (i.href === "/" ? { ...i, label: "Inicio" } : i)), { label: `La ${asociacion.acronym}`, href: asociacion.url }, { label: "Contacto", href: "#contacto" }] },
+          ].map((g) => (
+            <div key={g.titulo} className="mx-auto max-w-7xl px-5 pt-6">
+              <p className="eyebrow text-blue">{g.titulo}</p>
+              <ul className="mt-2">
+                {g.items.map((item) => (
+                  <li key={item.href} className="border-b border-rule last:border-b-0">
+                    <Link href={item.href} aria-current={current(item.href)} className="flex min-h-12 items-center py-2 font-display text-[1.45rem] leading-tight text-navy aria-[current=page]:text-blue">
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div className="mx-auto max-w-7xl space-y-4 px-5 py-5">
             <a href={contact.whatsapp} target="_blank" rel="noopener" className="flex w-full items-center justify-center gap-2 rounded-sm bg-navy px-5 py-3.5 text-sm font-semibold text-white">
               <MessageCircle className="size-4" aria-hidden />
               Escribir por WhatsApp
             </a>
-            <Link href={asociacion.url} className="flex items-center gap-1.5 text-xs text-muted">
-              Una iniciativa de la {asociacion.acronym}
-            </Link>
           </div>
         </nav>
       </header>

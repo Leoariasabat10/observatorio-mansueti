@@ -1,3 +1,46 @@
 {
-  "eventos": []
+  "eventos": [
+    {
+      "nombre": "6.º Congreso Mundial CIELO Laboral",
+      "fecha": "2026-12-02",
+      "fechaFin": "2026-12-04",
+      "modalidad": "presencial",
+      "pais": "DO",
+      "ciudad": "Santo Domingo",
+      "organizador": "Red CIELO Laboral, con sede en la Pontificia Universidad Católica Madre y Maestra",
+      "descripcion": "Congreso mundial de la red CIELO Laboral sobre los desafíos actuales del mundo del trabajo. Incluido en la Agenda Laboral Internacional de diciembre de 2026 de la ASDTSS.",
+      "enlace": "https://1mayo.ccoo.es/5b0b44cc5a1e0de31ab697cf605181ff000001.pdf"
+    },
+    {
+      "nombre": "Visión laboral multipaís: aguinaldo, gratificación y prima navideña",
+      "fecha": "2026-12-04",
+      "hora": "19:00",
+      "zona": "hora de Colombia (UTC−5)",
+      "modalidad": "virtual",
+      "organizador": "Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social (ASDTSS)",
+      "descripcion": "Primer encuentro de la Asociación: análisis comparado de la prestación de fin de año con nueve ponentes de nueve países de Sudamérica, por Microsoft Teams.",
+      "enlace": "https://asociacionsudamericanaderechodeltrabajoydelaseguridadsocial.com/programa-academico/2026-12-04-vision-laboral-multipais"
+    },
+    {
+      "nombre": "Primer Congreso Internacional de Derecho del Trabajo",
+      "fecha": "2026-11-04",
+      "fechaFin": "2026-11-06",
+      "hora": "18:00",
+      "zona": "hora de Guatemala (UTC−6)",
+      "modalidad": "virtual",
+      "organizador": "Asociación Guatemalteca de Derecho del Trabajo (ASGUATRA), con la AIDTSS, la ACCDTSS y la ASDTSS, y el apoyo de la Universidad Regional de Guatemala",
+      "descripcion": "Encuentro académico internacional con especialistas de Latinoamérica sobre los retos actuales del mundo laboral y las nuevas tendencias del Derecho del Trabajo.",
+      "enlace": "https://www.facebook.com/share/p/1Zzn75wZZc/"
+    },
+    {
+      "nombre": "II Congreso Mundial de Jóvenes Juristas",
+      "fecha": "2026-10-29",
+      "modalidad": "presencial",
+      "pais": "AR",
+      "ciudad": "Córdoba",
+      "organizador": "Sociedad Internacional de Derecho del Trabajo y de la Seguridad Social",
+      "descripcion": "En el Centro Cultural de la Universidad Nacional de Córdoba. El presidente de la ASDTSS, Dr. Mauricio César Arese, presentó el libro «Protección judicial efectiva como Derecho Humano Laboral».",
+      "enlace": "https://www.facebook.com/share/p/19u9y4Uf6d/"
+    }
+  ]
 }

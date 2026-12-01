@@ -1,3 +1,25 @@
 {
-  "videos": []
+  "videos": [
+    {
+      "titulo": "Mensaje del primer presidente de la ASDTSS",
+      "persona": "Prof. Dr. Mauricio César Arese",
+      "pais": "AR",
+      "tipo": "aporte",
+      "descripcion": "El presidente de la Asociación invita a participar en sus actividades académicas, estudios y publicaciones, y convoca a funcionarios, magistrados, abogados laboralistas y estudiosos del derecho del trabajo de los países que la integran.",
+      "url": "/video/mensaje-arese.mp4",
+      "miniatura": "/video/mensaje-arese-poster.webp",
+      "fecha": "2026-11-17",
+      "destacado": true
+    },
+    {
+      "titulo": "Protección judicial efectiva como Derecho Humano Laboral",
+      "persona": "Dr. Mauricio César Arese",
+      "pais": "AR",
+      "tipo": "exposicion",
+      "descripcion": "Intervención en la presentación del libro, junto al Dr. Miguel Francisco Canessa Montejo (Perú) y con la moderación de Florencia Ermacora, en el II Congreso Mundial de Jóvenes Juristas (Universidad Nacional de Córdoba, 29 de octubre de 2026). Video publicado por la Asociación en Facebook.",
+      "url": "https://www.facebook.com/share/p/19u9y4Uf6d/",
+      "miniatura": "/actualidad/obs-20261103-1414.webp",
+      "fecha": "2026-10-29"
+    }
+  ]
 }

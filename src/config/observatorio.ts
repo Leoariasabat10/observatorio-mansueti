@@ -82,10 +82,21 @@ export const nav = [
 ] as const;
 
 // The two editorial sections. Names are exact (client brief 2026-11-21). They get their own row in the desktop header: they are too long for the main row.
+// `corto`: label for the mobile quick-access row (pills under the header).
 export const navSecciones = [
-  { label: "Voces del Derecho del Trabajo Sudamérica", href: "/voces" },
-  { label: "Latitud Sudamericana: Pensamiento Jurídico", href: "/latitud-sudamericana" },
-  { label: "Agenda Laboral Internacional", href: "/agenda-laboral-internacional" },
+  { label: "Por país", corto: "Por país", href: "/paises" },
+  { label: "Voces del Derecho del Trabajo Sudamérica", corto: "Voces del Derecho", href: "/voces" },
+  { label: "Latitud Sudamericana: Pensamiento Jurídico", corto: "Latitud Sudamericana", href: "/latitud-sudamericana" },
+  { label: "Agenda Laboral Internacional", corto: "Agenda Laboral", href: "/agenda-laboral-internacional" },
+] as const;
+
+// Mobile quick-access row: the editorial sections first (client request 2026-12-01), then the rest.
+export const navRapida = [
+  ...navSecciones.map(({ corto, href }) => ({ label: corto, href })),
+  { label: "Actualidad", href: "/actualidad" },
+  { label: "Programa académico", href: "/programa-academico" },
+  { label: "Publicaciones", href: "/publicaciones" },
+  { label: "Trayectoria", href: "/trayectoria" },
 ] as const;
 
 export const legal = {

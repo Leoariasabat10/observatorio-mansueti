@@ -460,3 +460,19 @@
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
 }
+
+/* Mobile quick-access row: horizontal scroll without a scrollbar; the right edge fades to show there is more. */
+.pills {
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  mask-image: linear-gradient(to right, #000 calc(100% - 2.5rem), transparent);
+}
+.pills::-webkit-scrollbar {
+  display: none;
+}
+.pills > li {
+  scroll-snap-align: start;
+}
+.pills > li:last-child {
+  padding-right: 2rem;
+}

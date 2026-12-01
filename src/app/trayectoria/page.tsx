@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 
-const CRED = "Archivo institucional; autoría por confirmar.";
+const CRED = "Archivo institucional de la ASDTSS.";
 // Los pies de foto solo repiten lo que se lee en las propias imágenes (pantallas y carteles).
 const galeria: { src: string; w: number; h: number; alt: string; pie: string }[] = [
   { src: "panel-iv", w: 1600, h: 1462, alt: "Cuatro personas de pie sostienen certificados de participación frente a una pantalla con el Panel IV del congreso.", pie: "Panel IV, «La atomización del empleo y la erosión del contrato de trabajo tradicional». En pantalla: moderador Fernando Heisecke (Paraguay); Augusto Valenzuela (Guatemala), Tatiana Concepción Fiore de Almeida (Brasil) y César Arese (Argentina)." },
@@ -99,7 +99,7 @@ export default function Trayectoria() {
               Y el Observatorio
             </h2>
             <p className="max-w-[38em] text-lg leading-relaxed text-muted lg:col-span-7">
-              El Observatorio es la iniciativa de análisis, investigación y formación de la Asociación. El acta fundacional corresponde a la constitución de la Asociación; la fecha de puesta en marcha del Observatorio se publicará cuando exista una fuente institucional que la confirme.
+              El Observatorio es la iniciativa de análisis, investigación y formación de la Asociación. Sigue los eventos, debates y decisiones del mundo del trabajo en Sudamérica y los comparte en su programa académico, en la sección de actualidad y en Latitud Sudamericana: Pensamiento Jurídico.
             </p>
           </div>
         </section>
@@ -134,7 +134,7 @@ export default function Trayectoria() {
             <h2 id="imagenes" className="font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] text-navy">
               Imágenes del camino
             </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Fotografías del XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», Asunción, Paraguay. Los pies de foto repiten solo lo que muestran las propias pantallas.</p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Fotografías del XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», Asunción, Paraguay.</p>
 
             <figure className="mt-12">
               <div className="overflow-hidden rounded-sm border border-rule bg-card">

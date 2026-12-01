@@ -18,6 +18,7 @@ import { Globo } from "@/components/inicio/Globo";
 import { SesionPortada } from "@/components/inicio/SesionPortada";
 import { Contador } from "@/components/ui/Contador";
 import { VideoMensaje } from "@/components/inicio/VideoMensaje";
+import { SeccionesClave } from "@/components/inicio/SeccionesClave";
 import mensaje from "@/content/video-mensaje.json";
 
 const fechaCorta = (iso: string) =>
@@ -91,6 +92,9 @@ export default function Inicio() {
 
       {/* While a session is upcoming or live, it is the first thing a visitor sees (join, share). */}
       <SesionPortada webinars={webinars} buildNow={BUILD_NOW} />
+
+      {/* The editorial sections, visible right away (client request 2026-12-01) */}
+      <SeccionesClave hoy={new Intl.DateTimeFormat("en-CA", { timeZone: "America/Bogota" }).format(new Date(BUILD_NOW))} />
 
       {/* Hero: the one signature moment of the page */}
       <section aria-labelledby="inicio-titulo" className="noche grano relative overflow-hidden text-paper">
@@ -235,7 +239,7 @@ export default function Inicio() {
               Lo que el programa ha reunido hasta hoy
             </h2>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
-              Cada cifra indica su fuente y su fecha. Las que aún no tienen fuente se muestran como dato pendiente.
+              Cada cifra indica su fuente y su fecha.
               {ejemplo && " Las tres primeras se calculan con el contenido de ejemplo."}
             </p>
           </div>
@@ -258,16 +262,6 @@ export default function Inicio() {
               ))}
           </dl>
 
-          <dl className="mt-4 grid gap-x-8 border-t border-rule sm:grid-cols-3">
-            {cifras
-              .filter((c) => c.valor == null)
-              .map((c) => (
-                <div key={c.label} className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
-                  <dt className="text-sm text-navy">{c.label}</dt>
-                  <dd className="shrink-0 text-xs font-semibold text-muted">Dato pendiente</dd>
-                </div>
-              ))}
-          </dl>
         </div>
       </section>
 
@@ -405,8 +399,8 @@ export default function Inicio() {
             </ul>
           ) : (
             <div className="graticula mt-6 rounded-sm border border-rule bg-card p-7">
-              <p className="font-serif text-xl leading-snug text-navy">Los primeros boletines y documentos de trabajo se publicarán aquí.</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">Mientras tanto, la edición de noviembre de 2026 de Latitud Sudamericana reúne la actualidad laboral de siete países.</p>
+              <p className="font-serif text-xl leading-snug text-navy">Latitud Sudamericana: Pensamiento Jurídico</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">La publicación de la Asociación. La edición de noviembre de 2026 reúne la actualidad laboral de siete países de Sudamérica.</p>
               <Link href="/latitud-sudamericana/noviembre-2026" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline">
                 Leer Latitud Sudamericana
                 <ArrowRight className="size-3.5" aria-hidden />

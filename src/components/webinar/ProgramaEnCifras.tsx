@@ -38,7 +38,7 @@ export function ProgramaEnCifras({ webinars }: { webinars: WebinarResumen[] }) {
           {ejemplo && <EjemploTag className="mt-4" />}
 
           <dl className={`revelar-hijos mt-10 grid border-t border-rule ${cifras.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-            {cifras.map((c, i) => (
+            {cifras.filter((c) => c.valor != null).map((c, i) => (
               <div key={c.label} className={`flex flex-col-reverse gap-2 border-b border-rule py-6 ${i % (cifras.length === 3 ? 3 : 2) ? "pl-5" : "pr-5"}`}>
                 <dt className="text-sm text-muted">{c.label}</dt>
                 <dd className="font-display text-[clamp(2.75rem,5vw,4rem)] leading-[0.85] text-navy">

@@ -26,7 +26,7 @@ export function getVoces(): Voz[] {
     const tipo = texto(v.tipo, "tipo", i) as Tipo;
     if (!(tipo in TIPOS)) throw new Error(`voces.json, video ${i + 1}: tipo «${tipo}» no válido (${Object.keys(TIPOS).join(", ")})`);
     const url = texto(v.url, "url", i);
-    if (!/^https:\/\//.test(url) && !/^\/voces\/[\w.-]+\.(mp4|webm)$/.test(url)) throw new Error(`voces.json, video ${i + 1}: la url debe ser https:// o /voces/archivo.mp4`);
+    if (!/^https:\/\//.test(url) && !/^\/(voces|video)\/[\w.-]+\.(mp4|webm)$/.test(url)) throw new Error(`voces.json, video ${i + 1}: la url debe ser https://, /voces/archivo.mp4 o /video/archivo.mp4`);
     const fecha = typeof v.fecha === "string" && v.fecha ? v.fecha : undefined;
     if (fecha && !/^\d{4}-\d{2}-\d{2}$/.test(fecha)) throw new Error(`voces.json, video ${i + 1}: la fecha debe ser AAAA-MM-DD`);
     return {
