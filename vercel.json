@@ -1,6 +1,17 @@
 {
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "observatorio-mansueti.vercel.app"
+        }
+      ],
+      "destination": "https://asociacionsudamericanaderechodeltrabajoydelaseguridadsocial.com/",
+      "statusCode": 301
+    },
+    {
       "source": "/:path*",
       "has": [
         {
