@@ -29,7 +29,7 @@ export const contact = {
 export const asociacion = {
   name: "Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social",
   acronym: "ASDTSS",
-  url: "https://asociacionsudamericanaderechodeltrabajoydelaseguridadsocial.com", // ASDTSS website (Project 2)
+  url: "https://asociacion-mansueti.vercel.app", // ASDTSS website (Project 2)
   facebook: "https://www.facebook.com/ASDTSS",
 };
 
