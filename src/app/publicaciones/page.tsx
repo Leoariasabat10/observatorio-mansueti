@@ -112,7 +112,7 @@ export default function Publicaciones() {
             <li className="bg-card">
               <Link href="/latitud-sudamericana/noviembre-2026" className="group block p-6">
                 <span className="text-xs font-semibold text-blue">Latitud Sudamericana: Pensamiento Jurídico</span>
-                <span className="mt-2 block font-semibold text-navy decoration-blue/40 underline-offset-4 group-hover:underline">Edición de noviembre de 2026: actualidad laboral de siete países</span>
+                <span className="mt-2 block font-semibold text-navy decoration-blue/40 underline-offset-4 group-hover:underline">Edición de noviembre de 2026: actualidad laboral de los doce países de Sudamérica</span>
               </Link>
             </li>
             <li className="bg-card">

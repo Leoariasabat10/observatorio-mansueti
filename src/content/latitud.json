@@ -8,14 +8,68 @@
       "portadaW": 930,
       "portadaH": 598,
       "articulos": [
-        { "pais": "AR", "titulo": "Reforma laboral de amplio alcance y reglamentación", "imagen": "/latitud/2026-11/argentina.webp" },
-        { "pais": "BO", "titulo": "Instructivo sobre el pago del aguinaldo", "imagen": "/latitud/2026-11/bolivia.webp" },
-        { "pais": "BR", "titulo": "Empleos formales, fin del modelo 6x1 y rescate de trabajadores", "imagen": "/latitud/2026-11/brasil.webp" },
-        { "pais": "CO", "titulo": "Prevención y atención en el ámbito laboral", "imagen": "/latitud/2026-11/colombia.webp" },
-        { "pais": "EC", "titulo": "Normativa para proteger a servidores públicos con enfermedades catastróficas", "imagen": "/latitud/2026-11/ecuador.webp" },
-        { "pais": "PY", "titulo": "Protocolos, documentación digital y cumplimiento salarial", "imagen": "/latitud/2026-11/paraguay.webp" },
-        { "pais": "PE", "titulo": "Subsidio extraordinario para preservar el empleo formal", "imagen": "/latitud/2026-11/peru.webp" }
+        {
+          "pais": "AR",
+          "titulo": "Reforma laboral de amplio alcance y reglamentación",
+          "imagen": "/latitud/2026-11/argentina.webp"
+        },
+        {
+          "pais": "BO",
+          "titulo": "Instructivo sobre el pago del aguinaldo",
+          "imagen": "/latitud/2026-11/bolivia.webp"
+        },
+        {
+          "pais": "BR",
+          "titulo": "Empleos formales, fin del modelo 6x1 y rescate de trabajadores",
+          "imagen": "/latitud/2026-11/brasil.webp"
+        },
+        {
+          "pais": "CL",
+          "titulo": "Ley para fortalecer la transparencia y la inclusión laboral de las mujeres",
+          "imagen": "/latitud/2026-11/chile.webp"
+        },
+        {
+          "pais": "CO",
+          "titulo": "Prevención y atención en el ámbito laboral",
+          "imagen": "/latitud/2026-11/colombia.webp"
+        },
+        {
+          "pais": "EC",
+          "titulo": "Normativa para proteger a servidores públicos con enfermedades catastróficas",
+          "imagen": "/latitud/2026-11/ecuador.webp"
+        },
+        {
+          "pais": "GY",
+          "titulo": "La OIT acompaña la modernización de la legislación laboral",
+          "imagen": "/latitud/2026-11/guyana.webp"
+        },
+        {
+          "pais": "PE",
+          "titulo": "Subsidio extraordinario para preservar el empleo formal",
+          "imagen": "/latitud/2026-11/peru.webp"
+        },
+        {
+          "pais": "PY",
+          "titulo": "Protocolos, documentación digital y cumplimiento salarial",
+          "imagen": "/latitud/2026-11/paraguay.webp"
+        },
+        {
+          "pais": "SR",
+          "titulo": "Nuevo salario mínimo de SRD 61,25 por hora desde julio de 2026",
+          "imagen": "/latitud/2026-11/surinam.webp"
+        },
+        {
+          "pais": "UY",
+          "titulo": "Promoción del trabajo digno y decente",
+          "imagen": "/latitud/2026-11/uruguay.webp"
+        },
+        {
+          "pais": "VE",
+          "titulo": "Debate sobre una posible reforma laboral: salarios y prestaciones sociales",
+          "imagen": "/latitud/2026-11/venezuela.webp"
+        }
       ]
     }
-  ]
+  ],
+  "_fuente": "Edición noviembre 2026: Facebook del Observatorio, 19 de noviembre (AR, BO, BR, CO, EC, PY, PE) y 20 de noviembre de 2026, «¡Continuamos con Latitud Sudamericana y Pensamiento Jurídico!» (CL, GY, SR, UY, VE). Láminas capturadas el 2 de diciembre de 2026."
 }

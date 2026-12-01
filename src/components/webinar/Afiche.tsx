@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { preload } from "react-dom";
 import type { WebinarResumen } from "@/lib/content";
 import { ejePorSlug } from "@/lib/ejes";
 import { fechaDia, fechaMes, horaBogota } from "@/lib/webinar-time";
@@ -14,14 +17,24 @@ type Props = {
 // with a visible "Afiche pendiente" mark, so the slot is designed rather than an empty gray box.
 export function Afiche({ w, size = "full", priority = false, className = "" }: Props) {
   if (w.afiche) {
+    // Native srcset: the static export serves images unoptimized, so next/image would always send the 800 px file.
+    // The 480/640 px versions come from scripts/afiches.mjs (prebuild).
+    const base = w.afiche.replace(/\.\w+$/, "");
+    const sizes = size === "thumb" ? "112px" : "(min-width: 1024px) 420px, 90vw";
+    const srcSet = `${base}-480.webp 480w, ${base}-640.webp 640w, ${w.afiche} 800w`;
+    if (priority) preload(`${base}-640.webp`, { as: "image", imageSrcSet: srcSet, imageSizes: sizes, fetchPriority: "high" });
     return (
-      <Image
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
         src={w.afiche}
+        srcSet={srcSet}
+        sizes={sizes}
         alt={w.aficheAlt ?? ""}
         width={800}
         height={1000}
-        sizes={size === "thumb" ? "112px" : "(min-width: 1024px) 420px, 90vw"}
-        priority={priority}
+        decoding="async"
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
         className={`aspect-[4/5] w-full rounded-sm object-cover ${className}`}
       />
     );

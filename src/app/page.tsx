@@ -400,7 +400,7 @@ export default function Inicio() {
           ) : (
             <div className="graticula mt-6 rounded-sm border border-rule bg-card p-7">
               <p className="font-serif text-xl leading-snug text-navy">Latitud Sudamericana: Pensamiento Jurídico</p>
-              <p className="mt-3 text-sm leading-relaxed text-muted">La publicación de la Asociación. La edición de noviembre de 2026 reúne la actualidad laboral de siete países de Sudamérica.</p>
+              <p className="mt-3 text-sm leading-relaxed text-muted">La publicación de la Asociación. La edición de noviembre de 2026 reúne la actualidad laboral de los doce países de Sudamérica.</p>
               <Link href="/latitud-sudamericana/noviembre-2026" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-blue hover:underline">
                 Leer Latitud Sudamericana
                 <ArrowRight className="size-3.5" aria-hidden />

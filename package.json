@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "check": "node --no-warnings scripts/check-webinar-time.mts",
-    "postbuild": "node scripts/flatten-segments.mjs"
+    "postbuild": "node scripts/flatten-segments.mjs",
+    "prebuild": "node scripts/afiches.mjs"
   },
   "dependencies": {
     "d3-geo": "^3.1.2",

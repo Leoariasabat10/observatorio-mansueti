@@ -22,9 +22,7 @@ Varias publicaciones aparecen en la página de la ASDTSS porque el Observatorio 
 
 | Fecha FB | Pieza | Motivo |
 |---|---|---|
-| 20 nov 2026 | «¡Continuamos con Latitud Sudamericana y Pensamiento Jurídico!» (+2 imágenes) | El texto es introductorio y no se pudo confirmar a qué países corresponden las láminas sin capturarlas una por una. Para incluirla hay que capturar las imágenes con el método de la skill y agregarlas a `src/content/latitud.json`. |
-| 20 nov 2026 | Agenda de diciembre: VI Seminario de Derecho Previsional (São Paulo, 3 dic) | No se encontró una fuente oficial ni el organizador. La Agenda exige un enlace oficial y un organizador. |
-| 20 nov 2026 | Agenda de diciembre: conferencia regional de la OIT en Lima (24-25 nov) y foro sobre igualdad salarial | No hay fuente oficial verificable, y la conferencia ya ocurrió. |
+| 20 nov 2026 | Agenda de diciembre: conferencia regional de la OIT en Lima (24-25 nov) | No hay fuente oficial verificable, y la conferencia ya ocurrió. |
 
 ## Descartado
 
@@ -37,3 +35,20 @@ Varias publicaciones aparecen en la página de la ASDTSS porque el Observatorio 
 ## Imágenes
 
 No se descargaron imágenes nuevas de Facebook en esta tanda. Las de Voces y Agenda son archivos que el sitio ya tenía (`public/video/`, `public/actualidad/`), y así no hay enlaces que dependan del CDN de Facebook.
+
+## Segunda pasada (2 de diciembre de 2026)
+
+Fuente adicional: fototeca del Observatorio (https://www.facebook.com/profile.php?id=61595918491051&sk=photos), que publica en nombre de la ASDTSS. La pestaña Información de la ASDTSS solo indica «Creador(a) digital»: no tiene descripción, correo, teléfono ni otras redes.
+
+| Fecha FB | Pieza | Sección destino | Qué se hizo |
+|---|---|---|---|
+| 20 nov 2026 | Segunda entrega de Latitud: 5 láminas (Chile, Guyana, Surinam, Uruguay, Venezuela) | Latitud Sudamericana + Por país | Se capturaron del visor de Facebook (1264×711, sin controles), se pasaron a WebP en `public/latitud/2026-11/` y se sumaron a la edición de noviembre, que ahora cubre los 12 países. Copias de referencia en `data/actualidad/originales/` (no se suben a git). |
+| 20 nov 2026 | Afiche «VI Seminario de Derecho Previsional» (São Paulo, 3 dic) | Agenda | El afiche identifica al organizador: Comisión de Derecho Previsional de la OAB/SP. Ahora se publica. |
+| 20 nov 2026 | Afiche «6.º Congreso Mundial CIELO Laboral» | Agenda | Se agregó la temática principal que figura en el afiche. |
+| 24 nov 2026 | «Hacia la igualdad salarial: Foro Regional de Intercambio» (Brasilia, 24-27 nov) | Agenda | Organizan la OIT y el Gobierno de Brasil, según los logos del afiche. Evento realizado. |
+
+Sigue sin publicarse la conferencia de la OIT en Lima (24-25 nov): Facebook dejó de responder antes de que se pudiera leer su afiche. La última publicación de las dos páginas sigue siendo del 26 de noviembre de 2026.
+
+## Participantes con foto
+
+Fuente local: `flyer orden/FOTOGRAFIAS_PROCESADAS/` (12 personas: `_personas.json`, `informacion.txt` por persona, recortes en PNG). Se optimizaron a WebP 4:5 (480×600) en `public/participantes/` y quedaron en `src/content/participantes.ts`, con cargos verificables tomados del acta fundacional y del programa del 4 de diciembre.

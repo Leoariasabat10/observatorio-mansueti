@@ -17,6 +17,8 @@ import { EjemploTag, EjeTag } from "@/components/webinar/Etiquetas";
 import { HoraLocal } from "@/components/webinar/HoraLocal";
 import { PanelEstado } from "@/components/webinar/PanelEstado";
 import { Migas } from "@/components/ui/Migas";
+import Image from "next/image";
+import { buscarParticipante, fotoParticipante } from "@/content/participantes";
 
 export function generateStaticParams() {
   return getWebinars().map((w) => ({ slug: w.slug }));
@@ -62,6 +64,17 @@ function jsonLd(w: Webinar) {
     organizer: { "@type": "Organization", name: observatorio.name, url: siteConfig.url },
     performer: w.ponentes.map((p) => ({ "@type": "Person", name: p.nombre, ...(p.institucion && { affiliation: p.institucion }) })),
   };
+}
+
+// Round portrait when the participant has a photo in the directory (src/content/participantes.ts).
+function Retrato({ nombre, pais }: { nombre: string; pais: string }) {
+  const x = buscarParticipante(nombre, pais);
+  if (!x) return null;
+  return (
+    <span className="relative size-14 shrink-0 overflow-hidden rounded-full bg-[#dfe6f1]">
+      <Image src={fotoParticipante(x.id)} alt={`Retrato de ${nombre}`} fill sizes="56px" className="object-cover object-top" />
+    </span>
+  );
 }
 
 export default async function WebinarPage({ params }: PageProps<"/programa-academico/[slug]">) {
@@ -158,10 +171,13 @@ export default async function WebinarPage({ params }: PageProps<"/programa-acade
           </h2>
           <ul className="mt-6 border-t border-rule">
             {ponentes.map((p) => (
-              <li key={p.nombre} className="border-b border-rule py-5">
-                <p className="font-serif text-xl text-navy">{p.nombre}</p>
-                {(p.cargo || p.institucion) && <p className="mt-1 text-sm text-muted">{[p.cargo, p.institucion].filter(Boolean).join(", ")}</p>}
-                <p className="mt-1 text-xs font-semibold text-navy">{paises[p.pais]?.nombre}</p>
+              <li key={p.nombre} className="flex items-center gap-4 border-b border-rule py-4">
+                <Retrato nombre={p.nombre} pais={p.pais} />
+                <div>
+                  <p className="font-serif text-xl text-navy">{p.nombre}</p>
+                  {(p.cargo || p.institucion) && <p className="mt-1 text-sm text-muted">{[p.cargo, p.institucion].filter(Boolean).join(", ")}</p>}
+                  <p className="mt-1 text-xs font-semibold text-navy">{paises[p.pais]?.nombre}</p>
+                </div>
               </li>
             ))}
           </ul>
@@ -172,8 +188,11 @@ export default async function WebinarPage({ params }: PageProps<"/programa-acade
               </h3>
               <ul className="mt-4 border-t border-rule">
                 {moderacion.map((p) => (
-                  <li key={p.nombre} className="flex items-baseline justify-between gap-4 border-b border-rule py-4">
-                    <span className="font-serif text-lg text-navy">{p.nombre}</span>
+                  <li key={p.nombre} className="flex items-center justify-between gap-4 border-b border-rule py-3">
+                    <span className="flex items-center gap-4">
+                      <Retrato nombre={p.nombre} pais={p.pais} />
+                      <span className="font-serif text-lg text-navy">{p.nombre}</span>
+                    </span>
                     {!mismoPais && <span className="text-xs font-semibold text-navy">{paises[p.pais]?.nombre}</span>}
                   </li>
                 ))}

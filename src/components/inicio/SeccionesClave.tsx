@@ -4,7 +4,8 @@ import { paisesConContenido } from "@/lib/por-pais";
 import { getVoces } from "@/lib/voces";
 import { getEdiciones } from "@/lib/latitud";
 import { getAgenda } from "@/lib/agenda";
-import { resumenesActualidad } from "@/lib/actualidad";
+import { resumenes } from "@/lib/content";
+import { participantes } from "@/content/participantes";
 
 const dia = (f: string) => new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${f}T12:00:00Z`));
 
@@ -17,7 +18,8 @@ export function SeccionesClave({ hoy }: { hoy: string }) {
   const edicion = getEdiciones()[0];
   const agenda = getAgenda();
   const proximo = agenda.filter((e) => (e.fechaFin ?? e.fecha) >= hoy).sort((a, b) => a.fecha.localeCompare(b.fecha))[0];
-  const ultima = resumenesActualidad().filter((n) => !n.ejemplo).sort((a, b) => b.fecha.localeCompare(a.fecha))[0];
+  // Next institutional activity (upcoming at build time); the browser keeps the build snapshot, rebuilt on each publish.
+  const sesion = resumenes().filter((w) => !w.ejemplo && w.fecha >= hoy).sort((a, b) => a.start - b.start)[0];
 
   const tarjetas = [
     {
@@ -51,14 +53,17 @@ export function SeccionesClave({ hoy }: { hoy: string }) {
       <div className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">
         <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
           <h2 id="portal-hoy" className="font-display text-[clamp(1.7rem,3vw,2.5rem)] leading-tight text-navy">El portal hoy</h2>
-          {ultima && (
-            <p className="text-sm text-muted">
-              Última publicación:{" "}
-              <Link href={`/actualidad/${ultima.slug}`} className="enlace">
-                <time dateTime={ultima.fecha}>{dia(ultima.fecha)}</time>
-              </Link>
-            </p>
-          )}
+          <p className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm text-muted">
+            {sesion && (
+              <span>
+                Próxima actividad:{" "}
+                <Link href={`/programa-academico/${sesion.slug}`} className="enlace">
+                  <time dateTime={sesion.fecha}>{dia(sesion.fecha)}</time>, {sesion.formato ?? sesion.titulo}
+                </Link>
+              </span>
+            )}
+            <span className="tnum">{paises.length} países representados · {participantes.length} participantes con ficha</span>
+          </p>
         </div>
         <ul className="mt-7 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
           {tarjetas.map((t) => (

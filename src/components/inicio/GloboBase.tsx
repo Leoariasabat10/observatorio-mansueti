@@ -21,10 +21,21 @@ export function GloboBase() {
       })
       .catch(() => {});
     const ocioso = () => ("requestIdleCallback" in window ? requestIdleCallback(cargar, { timeout: 1500 }) : setTimeout(cargar, 300));
-    if (document.readyState === "complete") ocioso();
-    else window.addEventListener("load", ocioso, { once: true });
+    // Only when the globe gets near the viewport (on phones it starts below the fold): ~2,000 dots
+    // are a long layout task, so they never land during the first paint.
+    const io = new IntersectionObserver(
+      (entradas) => {
+        if (!entradas.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        if (document.readyState === "complete") ocioso();
+        else window.addEventListener("load", ocioso, { once: true });
+      },
+      { rootMargin: "200px" },
+    );
+    io.observe(el);
     return () => {
       vivo = false;
+      io.disconnect();
       window.removeEventListener("load", ocioso);
     };
   }, []);

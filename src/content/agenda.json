@@ -8,7 +8,7 @@
       "pais": "DO",
       "ciudad": "Santo Domingo",
       "organizador": "Red CIELO Laboral, con sede en la Pontificia Universidad Católica Madre y Maestra",
-      "descripcion": "Congreso mundial de la red CIELO Laboral sobre los desafíos actuales del mundo del trabajo. Incluido en la Agenda Laboral Internacional de diciembre de 2026 de la ASDTSS.",
+      "descripcion": "Temática principal: tecnología, ecología y cambio demográfico; el trabajo ante la revolución digital, climática y de los cuidados. Reúne a profesionales, académicos y expertos del Derecho Laboral.",
       "enlace": "https://1mayo.ccoo.es/5b0b44cc5a1e0de31ab697cf605181ff000001.pdf"
     },
     {
@@ -41,6 +41,27 @@
       "organizador": "Sociedad Internacional de Derecho del Trabajo y de la Seguridad Social",
       "descripcion": "En el Centro Cultural de la Universidad Nacional de Córdoba. El presidente de la ASDTSS, Dr. Mauricio César Arese, presentó el libro «Protección judicial efectiva como Derecho Humano Laboral».",
       "enlace": "https://www.facebook.com/share/p/19u9y4Uf6d/"
+    },
+    {
+      "nombre": "VI Seminario de Derecho Previsional",
+      "fecha": "2026-12-03",
+      "modalidad": "presencial",
+      "pais": "BR",
+      "ciudad": "São Paulo",
+      "organizador": "Comisión de Derecho Previsional de la OAB/SP (Orden de los Abogados de Brasil, seccional São Paulo)",
+      "descripcion": "Tema: simbiosis entre los derechos previsionales y laborales. Incluye debates sobre la jubilación de personas con discapacidad y sobre la violencia contra la mujer y sus impactos laborales y previsionales.",
+      "enlace": "https://www.oabsp.org.br"
+    },
+    {
+      "nombre": "Hacia la igualdad salarial: Foro Regional de Intercambio",
+      "fecha": "2026-11-24",
+      "fechaFin": "2026-11-27",
+      "modalidad": "presencial",
+      "pais": "BR",
+      "ciudad": "Brasilia",
+      "organizador": "Organización Internacional del Trabajo (OIT) y su Centro Internacional de Formación, con la Agencia Brasileña de Cooperación y los ministerios de Relaciones Exteriores y de Trabajo y Empleo de Brasil",
+      "descripcion": "En el Palacio Itamaraty. Representantes de gobiernos, organizaciones de empleadores y de trabajadores comparten experiencias, herramientas y buenas prácticas para avanzar hacia la igualdad salarial.",
+      "enlace": "https://www.ilo.org/es"
     }
   ]
 }

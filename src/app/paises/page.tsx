@@ -33,7 +33,7 @@ export default function Paises() {
           {lista.map((p) => {
             const d = p.datos;
             const resumen = [
-              cuenta(d.delegados.length, "miembro fundador", "miembros fundadores"),
+              cuenta(d.participantes.length + d.delegados.length, "participante", "participantes"),
               cuenta(d.ponencias.length, "ponencia", "ponencias"),
               cuenta(d.latitud.length, "análisis", "análisis"),
               cuenta(d.actualidad.length, "noticia", "noticias"),

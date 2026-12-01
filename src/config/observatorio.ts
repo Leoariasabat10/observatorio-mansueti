@@ -32,16 +32,12 @@ export const asociacion = {
   // Page about the ASDTSS on this site (SEO brief 2026-12-01). Internal path, so links stay on this domain.
   url: "/asociacion",
   facebook: "https://www.facebook.com/ASDTSS",
-  // Official ASDTSS profiles for the Organization JSON-LD (`sameAs`) and the /asociacion page.
-  // TODO: paste each official URL; empty entries are left out of the page and the JSON-LD.
+  // Official ASDTSS profiles (Organization JSON-LD `sameAs` and /asociacion). Checked on Facebook > Información
+  // on 2026-12-02: the page lists no other network, email or phone, so only Facebook is published and the
+  // ASDTSS shares the Observatorio's contacts (`contact` above). Add a network here when it exists.
   sameAs: {
     facebook: "https://www.facebook.com/ASDTSS",
-    instagram: "", // TODO: Instagram de la ASDTSS
-    linkedin: "", // TODO: LinkedIn de la ASDTSS
-    x: "", // TODO: X (Twitter) de la ASDTSS
-    youtube: "", // TODO: YouTube de la ASDTSS
-  },
-  // TODO: confirm the ASDTSS uses the same contacts as the Observatorio (`contact` above). If not, add its own here.
+  } as Record<string, string>,
 };
 
 // Only confirmed profiles. Add Instagram here when the client sends the link.

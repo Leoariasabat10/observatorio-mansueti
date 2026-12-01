@@ -476,3 +476,27 @@
 .pills > li:last-child {
   padding-right: 2rem;
 }
+
+/* Phones (measured 2026-12-02, Lighthouse mobile A/B): the 90px blur of .sombra-larga and the scroll-driven
+   reveals cost ~1.5 s of style/paint on a throttled CPU. Short shadow and static content on small screens;
+   desktop keeps the full treatment. */
+@media (max-width: 767px) {
+  .sombra-larga {
+    box-shadow: 0 14px 24px -16px rgb(3 23 74 / 0.45);
+  }
+  .revelar,
+  .revelar-hijos > *,
+  .barra-eje,
+  .reticula-giro,
+  header.sticky {
+    animation: none !important;
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Bodoni italic is a separate, non-preloaded family (layout.tsx): point italic display text at it. */
+.font-display.italic,
+.font-serif.italic {
+  font-family: var(--font-bodoni-italica), "Didot", "Georgia", serif;
+}

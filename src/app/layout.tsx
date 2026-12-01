@@ -8,7 +8,9 @@ import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 // Bodoni Moda (high-contrast didone, optical-size axis) only at large sizes; Schibsted Grotesk for text and UI. Both OFL.
-const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], axes: ["opsz"], style: ["normal", "italic"] });
+const bodoni = Bodoni_Moda({ variable: "--font-bodoni", subsets: ["latin"], axes: ["opsz"], style: ["normal"] });
+// Italic only appears below the fold (footer, month headings): its own family, not preloaded, so it never competes with the first paint.
+const bodoniItalica = Bodoni_Moda({ variable: "--font-bodoni-italica", subsets: ["latin"], axes: ["opsz"], style: ["italic"], preload: false });
 const schibsted = Schibsted_Grotesk({ variable: "--font-schibsted", subsets: ["latin"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
@@ -30,7 +32,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${bodoni.variable} ${schibsted.variable} antialiased`}>
+    <html lang="es-CO" className={`${bodoni.variable} ${bodoniItalica.variable} ${schibsted.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

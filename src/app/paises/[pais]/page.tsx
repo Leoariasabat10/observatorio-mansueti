@@ -7,6 +7,7 @@ import { asociacion } from "@/config/observatorio";
 import { TIPOS } from "@/lib/voces-tipos";
 import { datosPais, paisesConContenido } from "@/lib/por-pais";
 import { Migas } from "@/components/ui/Migas";
+import { TarjetaPersona } from "@/components/ui/TarjetaPersona";
 
 export const dynamicParams = false;
 export const generateStaticParams = () => paisesConContenido().map((p) => ({ pais: p.slug }));
@@ -49,18 +50,32 @@ export default async function Pais({ params }: PageProps<"/paises/[pais]">) {
 
       <div className="bg-paper">
         <div className="mx-auto max-w-7xl space-y-16 px-5 py-14 lg:space-y-20 lg:px-8 lg:py-20">
-          {d.delegados.length > 0 && (
-            <section aria-labelledby="delegados">
-              <h2 id="delegados" className={h2}>Delegados en la {asociacion.acronym}</h2>
-              <p className="mt-3 text-muted">Según el acta fundacional de la Asociación (Asunción, 20 de agosto de 2026).</p>
-              <ul className="mt-8 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-3">
-                {d.delegados.map((m) => (
-                  <li key={m.nombre} className="bg-card p-6">
-                    <p className="font-semibold text-navy">{m.nombre}</p>
-                    <p className="text-sm text-muted">{m.cargo ? `${m.cargo} de la Junta Ejecutiva 2026-2028` : "Miembro fundador"}</p>
-                  </li>
-                ))}
-              </ul>
+          {(d.participantes.length > 0 || d.delegados.length > 0) && (
+            <section aria-labelledby="participantes">
+              <h2 id="participantes" className={h2}>Participantes de {p.nombre}</h2>
+              <p className="mt-3 text-muted">Cargos según el acta fundacional de la Asociación (Asunción, 20 de agosto de 2026) y el programa académico.</p>
+              {d.participantes.length > 0 && (
+                <ul className="mt-8 grid grid-cols-2 gap-px border border-rule bg-rule sm:grid-cols-3 lg:grid-cols-4">
+                  {d.participantes.map((x) => (
+                    <li key={x.id}>
+                      <TarjetaPersona p={x} />
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {d.delegados.length > 0 && (
+                <div className="mt-8">
+                  <h3 className="eyebrow text-blue">{d.participantes.length ? "Otros miembros fundadores" : "Miembros fundadores"}</h3>
+                  <ul className="mt-4 flex flex-wrap gap-x-8 gap-y-2">
+                    {d.delegados.map((m) => (
+                      <li key={m.nombre} className="text-navy">
+                        <span className="font-semibold">{m.nombre}</span>
+                        {m.cargo && <span className="text-sm text-muted">, {m.cargo} de la Junta Ejecutiva</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
           )}
 

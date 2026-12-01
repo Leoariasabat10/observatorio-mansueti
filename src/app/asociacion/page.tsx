@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Mail, MessageCircle } from "lucide-react";
 import { siteConfig } from "@site";
 import { asociacion, contact, observatorio } from "@/config/observatorio";
 import { fundadores } from "@/content/asdtss";
+import { buscarParticipante, fotoParticipante } from "@/content/participantes";
 import { actividades, descripcion, mision, objetivos, quienesSomos } from "@/content/asociacion";
 import { resumenes } from "@/lib/content";
 import { Migas } from "@/components/ui/Migas";
@@ -134,13 +136,23 @@ export default function Asociacion() {
           <h2 id="junta" className="font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] text-navy">Junta Ejecutiva 2026-2028</h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Cargos aprobados en el acta fundacional, con un mandato de dos años.</p>
           <ul className="mt-10 grid gap-px border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-            {junta.map((m) => (
-              <li key={m.nombre} className="bg-card p-6">
-                <p className="text-sm text-muted">{m.cargo}</p>
-                <p className="mt-1 font-semibold text-navy">{m.nombre}</p>
-                <p className="text-sm text-muted">{m.pais}</p>
-              </li>
-            ))}
+            {junta.map((m) => {
+              const foto = buscarParticipante(m.nombre);
+              return (
+                <li key={m.nombre} className="flex items-center gap-4 bg-card p-5">
+                  {foto && (
+                    <span className="relative size-16 shrink-0 overflow-hidden rounded-full bg-[#dfe6f1]">
+                      <Image src={fotoParticipante(foto.id)} alt={`Retrato de ${m.nombre}`} fill sizes="64px" className="object-cover object-top" />
+                    </span>
+                  )}
+                  <span>
+                    <span className="block text-sm text-muted">{m.cargo}</span>
+                    <span className="mt-0.5 block font-semibold text-navy">{m.nombre}</span>
+                    <span className="block text-sm text-muted">{m.pais}</span>
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </section>
 

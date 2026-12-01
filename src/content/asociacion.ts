@@ -1,48 +1,47 @@
-// Textos de la página /asociacion (brief SEO del 2026-12-01).
-//
-// TODO(REVISAR): BORRADORES. Los redactó la agencia a partir de la descripción del brief
-// ("entidad académica y jurídica internacional dedicada al estudio, la investigación, el debate y la
-// difusión del derecho laboral y los sistemas de protección social en América del Sur; organiza
-// congresos, seminarios y cursos de formación"). La ASDTSS debe revisarlos y corregirlos.
-// Los datos de fundación salen del acta (src/content/asdtss.ts), no son borrador.
-// Nada aquí inventa cifras, sedes, teléfonos ni personas.
+// Textos de la página /asociacion. Cada afirmación tiene fuente:
+// - Acta fundacional (Asunción, 20 de agosto de 2026): constitución, países, nombre, Junta Ejecutiva, actividades propuestas.
+// - Facebook de la ASDTSS, 18 de noviembre de 2026 (Dirección Académica, bienvenida del presidente): fines académicos.
+// - Actividades publicadas en este sitio: programa académico, Latitud Sudamericana, agenda, Observatorio.
+// La página de Facebook no tiene descripción institucional, correo ni teléfono propios (revisado el 2 de diciembre de 2026).
 
 // Meta description de /asociacion: 140-160 caracteres, con el nombre completo y la sigla.
 export const descripcion =
   "Sitio oficial de la Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social (ASDTSS): congresos, seminarios, investigación y formación laboral.";
 
-// TODO(REVISAR) — Quiénes somos
 export const quienesSomos = [
   "La Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social «Hugo Roberto Mansueti» (ASDTSS) es una entidad académica y jurídica internacional dedicada al estudio, la investigación, el debate y la difusión del derecho laboral y de los sistemas de protección social en América del Sur.",
-  "Reúne a juristas, docentes e investigadores de los países sudamericanos que trabajan en el Derecho del Trabajo y de la Seguridad Social, y ofrece un espacio común para comparar las legislaciones de la región y discutir los cambios del mundo del trabajo.",
+  "Fue constituida por los delegados de los países sudamericanos de la Asociación Iberoamericana de Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», que decidieron por unanimidad crearla y darle el nombre del jurista Hugo Roberto Mansueti.",
 ];
 
-// TODO(REVISAR) — Misión y objetivos
 export const mision =
-  "Promover el estudio, la investigación y la difusión del Derecho del Trabajo y de la Seguridad Social en América del Sur, y servir de punto de encuentro entre quienes lo enseñan, lo investigan y lo aplican.";
+  "Reunir en torno a la academia a quienes estudian, enseñan y aplican el Derecho del Trabajo y de la Seguridad Social en Sudamérica, para el intercambio de reflexiones jurídicas, la investigación y la construcción colectiva del conocimiento.";
 
 export const objetivos = [
-  "Impulsar la investigación comparada del derecho laboral y de la seguridad social de los países sudamericanos.",
-  "Organizar congresos, seminarios y cursos de formación para profesionales, docentes y estudiantes.",
-  "Abrir el debate académico sobre los cambios del trabajo: empleo, nuevas formas de contratación, tecnología y protección social.",
-  "Difundir estudios, publicaciones y actividades de sus miembros, entre otros medios a través de su Observatorio.",
+  "Analizar de forma comparada las legislaciones laborales y de seguridad social de los países sudamericanos.",
+  "Organizar encuentros académicos, conversatorios y congresos con juristas de la región.",
+  "Difundir la actualidad laboral sudamericana a través de su Observatorio y de la publicación Latitud Sudamericana: Pensamiento Jurídico.",
+  "Impulsar actividades académicas en los países miembros, como las propuestas en el acta fundacional para Argentina, Brasil, Bolivia y Colombia.",
 ];
 
-// TODO(REVISAR) — Actividades y congresos. Cada tarjeta enlaza a una sección real del sitio cuando existe.
+// Cada tarjeta enlaza a una sección real del sitio.
 export const actividades: { titulo: string; texto: string; href?: string; enlace?: string }[] = [
   {
-    titulo: "Congresos",
-    texto: "Encuentros regionales en los que juristas de América del Sur presentan y discuten investigaciones sobre derecho del trabajo y seguridad social.",
-  },
-  {
-    titulo: "Seminarios y conversatorios",
-    texto: "Sesiones académicas, presenciales o virtuales, con ponentes de varios países sobre temas laborales de actualidad.",
+    titulo: "Encuentros académicos",
+    texto: "Conversatorios virtuales con ponentes de varios países. El primero, el 4 de diciembre de 2026, compara la prestación de fin de año en nueve países de Sudamérica.",
     href: "/programa-academico",
     enlace: "Ver el programa académico",
   },
   {
-    titulo: "Cursos de formación",
-    texto: "Programas de formación para profesionales, docentes y estudiantes interesados en el derecho laboral y la protección social.",
+    titulo: "Congresos",
+    texto: "Participación de sus miembros en congresos internacionales de la especialidad, en Sudamérica, Centroamérica y el resto del mundo.",
+    href: "/agenda-laboral-internacional",
+    enlace: "Ver la agenda internacional",
+  },
+  {
+    titulo: "Latitud Sudamericana",
+    texto: "Publicación de la Asociación con la actualización de noticias laborales de cada país de Sudamérica.",
+    href: "/latitud-sudamericana",
+    enlace: "Leer Latitud Sudamericana",
   },
   {
     titulo: "Observatorio",
