@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
-import { asociacion, contact, nav, navRapida, navSecciones, observatorio } from "@/config/observatorio";
+import { asociacion, contact, esAsociacion, nav, navAsociacion, navRapida, navSecciones, observatorio } from "@/config/observatorio";
 import { Mark } from "@/components/brand/Mark";
 
 export function Header() {
@@ -18,20 +18,40 @@ export function Header() {
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
 
+  // /asociacion/* is the ASDTSS: own wordmark, own navigation, no Observatorio sections (same domain, two identities).
+  const enAsociacion = esAsociacion(pathname);
+  const principal = enAsociacion ? navAsociacion : nav;
+  const rapida = enAsociacion ? navAsociacion : navRapida;
+
   const current = (href: string) =>
-    href !== "#contacto" && (href === "/" ? pathname === "/" : pathname.startsWith(href)) ? "page" : undefined;
+    !href.includes("#") && (href === "/" || href === "/asociacion" ? pathname === href : pathname.startsWith(href)) ? "page" : undefined;
 
   return (
     <>
       <div className="hidden bg-navy-deep text-paper/80 md:block">
         <div className="mx-auto flex h-9 max-w-7xl items-center px-8 text-xs">
-          <Link href={asociacion.url} className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
-            Una iniciativa de la {asociacion.name} ({asociacion.acronym})
-          </Link>
+          {enAsociacion ? (
+            <Link href="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
+              {observatorio.shortName}: investigación y análisis laboral de la Asociación →
+            </Link>
+          ) : (
+            <Link href={asociacion.url} className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
+              Una iniciativa de la {asociacion.name} ({asociacion.acronym})
+            </Link>
+          )}
         </div>
       </div>
-      <header style={{ viewTransitionName: "site-header" }} className="sticky top-0 z-40 border-b border-rule bg-card/95 backdrop-blur" onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
+      <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-40 border-b border-rule bg-card/95 backdrop-blur ${enAsociacion ? "border-t-[3px] border-t-heritage" : ""}`} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-3 lg:px-8">
+          {enAsociacion ? (
+            <Link href={asociacion.url} className="flex min-w-0 items-center gap-3">
+              <span className="font-display text-[1.7rem] leading-none font-medium tracking-[0.02em] text-heritage sm:text-[2rem]">{asociacion.acronym}</span>
+              <span className="min-w-0 border-l border-rule pl-3 text-[0.78rem] leading-tight text-navy sm:text-[0.85rem]">
+                <span className="block max-w-[17rem] font-semibold">{asociacion.name}</span>
+                <span className="sr-only">, inicio de la Asociación</span>
+              </span>
+            </Link>
+          ) : (
           <Link href="/" className="flex min-w-0 items-center gap-3">
             <Mark className="h-10 w-auto shrink-0 sm:h-12" priority />
             <span className="min-w-0 border-l border-rule pl-3 leading-tight">
@@ -42,10 +62,11 @@ export function Header() {
               <span className="sr-only">, inicio</span>
             </span>
           </Link>
+          )}
 
           <nav aria-label="Principal" className="hidden lg:block">
             <ul className="flex items-center gap-8 whitespace-nowrap">
-              {nav.map((item) => (
+              {principal.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} aria-current={current(item.href)} className="nav-link">
                     {item.label}
@@ -79,7 +100,7 @@ export function Header() {
 
         <nav aria-label="Accesos rápidos" hidden={open} className="border-t border-rule bg-paper lg:hidden">
           <ul className="pills mx-auto flex max-w-7xl gap-2 overflow-x-auto px-5 py-2">
-            {navRapida.map((item) => (
+            {rapida.map((item) => (
               <li key={item.href} className="shrink-0">
                 <Link href={item.href} aria-current={current(item.href)} className="inline-flex min-h-11 items-center rounded-full border border-rule bg-card px-4 text-sm font-semibold whitespace-nowrap text-navy aria-[current=page]:border-navy aria-[current=page]:bg-navy aria-[current=page]:text-white">
                   {item.label}
@@ -89,7 +110,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <nav aria-label="Secciones editoriales" className="hidden border-t border-rule bg-paper lg:block">
+        <nav aria-label="Secciones editoriales" hidden={enAsociacion} className="hidden border-t border-rule bg-paper lg:block">
           <ul className="mx-auto flex max-w-7xl items-center gap-10 px-8 whitespace-nowrap">
             {navSecciones.map((item) => (
               <li key={item.href}>
@@ -102,10 +123,12 @@ export function Header() {
         </nav>
 
         <nav id="menu-movil" aria-label="Menú móvil" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-rule bg-card lg:hidden">
-          {[
+          {(enAsociacion
+            ? [{ titulo: asociacion.acronym, items: navAsociacion }, { titulo: "Observatorio", items: [{ label: `Ir al ${observatorio.shortName}`, href: "/" }] }]
+            : [
             { titulo: "Secciones", items: navSecciones },
             { titulo: "Observatorio", items: [...nav.filter((i) => i.href !== "#contacto").map((i) => (i.href === "/" ? { ...i, label: "Inicio" } : i)), { label: `La ${asociacion.acronym}`, href: asociacion.url }, { label: "Contacto", href: "#contacto" }] },
-          ].map((g) => (
+          ]).map((g) => (
             <div key={g.titulo} className="mx-auto max-w-7xl px-5 pt-6">
               <p className="eyebrow text-blue">{g.titulo}</p>
               <ul className="mt-2">

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ViewTransition } from "react";
 import { Bodoni_Moda, Schibsted_Grotesk } from "next/font/google";
-import { observatorio } from "@/config/observatorio";
+import { asociacion, observatorio } from "@/config/observatorio";
 import { siteConfig } from "@site";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -20,7 +20,8 @@ export const metadata: Metadata = {
     template: `%s | ${observatorio.shortName}`,
   },
   description: observatorio.mission,
-  openGraph: { type: "website", locale: "es_CO", siteName: observatorio.shortName },
+  // og:site_name = the domain's site name (the ASDTSS), consistent with the WebSite JSON-LD on the home page.
+  openGraph: { type: "website", locale: "es_CO", siteName: asociacion.acronym },
   twitter: { card: "summary_large_image" },
   // Google Search Console tag: the code goes in site.config.ts (googleVerification), not here.
   verification: siteConfig.googleVerification ? { google: siteConfig.googleVerification } : undefined,

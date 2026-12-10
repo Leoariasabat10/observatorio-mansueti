@@ -35,4 +35,4 @@ La pregunta que lo guía: el aguinaldo, la gratificación y la prima navideña, 
 - 8:00 p. m. a 11:30 p. m.: Bolivia.
 - 9:00 p. m. a 12:30 a. m.: Argentina, Brasil (hora de Brasilia), Chile, Paraguay y Uruguay. En estos países la actividad termina a las 12:30 a. m. del sábado.
 
-Se accede por Microsoft Teams con el botón «Unirse» de esta página (es el mismo enlace del código QR del afiche). La sesión no se grabará: la participación es en directo. Acompañan la Asociación Iberoamericana de Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas» y la Universitaria de Colombia.
+El conversatorio se realizó en directo por Microsoft Teams. La memoria de la sesión está publicada por la Asociación en [Actividades de la ASDTSS](/asociacion/actividades/2026-12-04-conversatorio-vision-laboral-multipais). Acompañaron la Asociación Iberoamericana de Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas» y la Universitaria de Colombia.

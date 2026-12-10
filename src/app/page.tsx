@@ -24,9 +24,11 @@ import mensaje from "@/content/video-mensaje.json";
 const fechaCorta = (iso: string) =>
   new Intl.DateTimeFormat("es-CO", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(iso));
 
+// The Observatorio's own title and snippet: research and analysis. The Asociación's full name is kept for /asociacion,
+// so a search for the Asociación lands on the Asociación and a search for the Observatorio lands here (SEO plan 2026-12-10).
 export const metadata: Metadata = {
-  // 159 characters: full name + acronym of the parent entity, in the result snippet.
-  description: `Observatorio de la ${asociacion.name} (${asociacion.acronym}): análisis, investigación y formación laboral en Sudamérica.`,
+  title: { absolute: `${observatorio.shortName} «${observatorio.honoree}» | Investigación y análisis del trabajo en Sudamérica` },
+  description: `El ${observatorio.shortName} sigue la legislación laboral, el empleo y el derecho colectivo del trabajo en Sudamérica: análisis, sesiones académicas y publicaciones.`,
   alternates: { canonical: "/" },
 };
 
@@ -35,6 +37,7 @@ const iconosAmbito ={ legislacion: Scale, empleo: ChartLine, colectivo: Users };
 const organizacion = {
   "@context": "https://schema.org",
   "@type": "ResearchOrganization",
+  "@id": `${siteConfig.url}/#observatorio`,
   name: observatorio.name,
   alternateName: observatorio.shortName,
   url: siteConfig.url,
@@ -51,29 +54,19 @@ const organizacion = {
   sameAs: social.map((s) => s.href),
 };
 
-// Site name shown by Google above the result. No SearchAction: the site has no search page.
+// Site name shown by Google above every result of the domain. Google allows ONE site name per domain (never per folder),
+// and this domain is the Asociación's name: the site name is the ASDTSS, which publishes both the Asociación and its Observatorio.
+// No SearchAction: the site has no search page.
 const sitioWeb = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: observatorio.shortName,
-  alternateName: [observatorio.name, `${asociacion.name} (${asociacion.acronym})`],
+  name: asociacion.acronym,
+  alternateName: [asociacion.name, `${asociacion.name} (${asociacion.acronym})`],
   url: `${siteConfig.url}/`,
   inLanguage: "es",
   publisher: { "@id": `${siteConfig.url}${asociacion.url}#organizacion` },
 };
 
-const videoMensaje = {
-  "@context": "https://schema.org",
-  "@type": "VideoObject",
-  name: mensaje.titulo,
-  description: mensaje.descripcion,
-  thumbnailUrl: `${siteConfig.url}${mensaje.poster}`,
-  contentUrl: `${siteConfig.url}${mensaje.video}`,
-  uploadDate: mensaje.fecha,
-  duration: mensaje.duracionIso,
-  inLanguage: "es",
-  transcript: mensaje.transcripcion.join(" "),
-};
 
 export default function Inicio() {
   const webinars = resumenes();
@@ -89,7 +82,6 @@ export default function Inicio() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizacion).replace(/</g, "\\u003c") }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(sitioWeb).replace(/</g, "\\u003c") }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoMensaje).replace(/</g, "\\u003c") }} />
 
       {/* While a session is upcoming or live, it is the first thing a visitor sees (join, share). */}
       <SesionPortada webinars={webinars} buildNow={BUILD_NOW} />

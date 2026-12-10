@@ -4,7 +4,7 @@ import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { CalendarPlus, ChevronLeft } from "lucide-react";
 import { siteConfig } from "@site";
-import { observatorio } from "@/config/observatorio";
+import { asociacion, observatorio } from "@/config/observatorio";
 import { BUILD_NOW, getWebinar, getWebinars, type Webinar } from "@/lib/content";
 import { esModeracion } from "@/lib/webinar-time";
 import { ejePorSlug } from "@/lib/ejes";
@@ -61,7 +61,14 @@ function jsonLd(w: Webinar) {
     image: [`${siteConfig.url}${w.afiche ?? "/opengraph-image.jpg"}`],
     url,
     inLanguage: "es",
-    organizer: { "@type": "Organization", name: observatorio.name, url: siteConfig.url },
+    // The Observatorio organizes on behalf of the ASDTSS: same @ids as the home page and /asociacion.
+    organizer: {
+      "@type": "ResearchOrganization",
+      "@id": `${siteConfig.url}/#observatorio`,
+      name: observatorio.name,
+      url: `${siteConfig.url}/`,
+      parentOrganization: { "@type": "EducationalOrganization", "@id": `${siteConfig.url}${asociacion.url}#organizacion`, name: asociacion.name, url: `${siteConfig.url}${asociacion.url}` },
+    },
     performer: w.ponentes.map((p) => ({ "@type": "Person", name: p.nombre, ...(p.institucion && { affiliation: p.institucion }) })),
   };
 }

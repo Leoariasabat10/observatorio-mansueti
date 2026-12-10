@@ -12,6 +12,88 @@ media_folder: /public/afiches
 public_folder: /afiches
 
 collections:
+  # La Asociación (ASDTSS). Separada del Observatorio: sus publicaciones solo salen en /asociacion/*.
+  # Campos = validador de src/lib/asociacion.ts. Guía: docs/asociacion/GUIA-PUBLICAR.md.
+  - name: asociacion
+    label: "ASDTSS · Actividades, eventos y noticias"
+    label_singular: Publicación de la Asociación
+    folder: /src/content/asociacion-actividades
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: titulo
+    media_folder: /public/asociacion/actividades
+    public_folder: /asociacion/actividades
+    slug:
+      template: "{{fecha}}-{{slug}}"
+      editable: [create]
+    summary: "{{fecha}} · {{tipo}} · {{titulo}}"
+    sortable_fields: [fecha, titulo]
+    fields:
+      - { label: Título, name: titulo, widget: string }
+      - label: Tipo
+        name: tipo
+        widget: select
+        options:
+          - { label: Conferencia, value: conferencia }
+          - { label: Conversatorio, value: conversatorio }
+          - { label: Seminario, value: seminario }
+          - { label: Evento, value: evento }
+          - { label: Noticia, value: noticia }
+          - { label: Comunicado, value: comunicado }
+          - { label: Convocatoria, value: convocatoria }
+          - { label: Publicación, value: publicacion }
+          - { label: Proyecto, value: proyecto }
+          - { label: Participación institucional, value: participacion }
+      - { label: "Fecha del hecho (hora de Bogotá)", name: fecha, widget: datetime, type: date }
+      - { label: "Hora de inicio (24 h, opcional)", name: hora, widget: string, required: false, pattern: ['^([01]\d|2[0-3]):[0-5]\d$', "Formato HH:MM"] }
+      - label: Estado
+        name: estado
+        widget: select
+        default: borrador
+        options: [{ label: Borrador (no se publica), value: borrador }, { label: Publicado, value: publicado }]
+      - { label: "Publicar desde (programar, opcional)", name: publicar_desde, widget: datetime, type: date, required: false, hint: "La publicación aparece desde ese día. El sitio se reconstruye una vez al día." }
+      - { label: Destacar en la portada de la Asociación, name: destacado, widget: boolean, default: false }
+      - { label: Resumen, name: resumen, widget: text, hint: "Una o dos frases (140-160 caracteres). Se usa en listados, Google y redes." }
+      - label: Modalidad
+        name: modalidad
+        widget: select
+        required: false
+        options: [{ label: Virtual, value: virtual }, { label: Presencial, value: presencial }, { label: Híbrida, value: hibrida }]
+      - { label: Lugar (solo si está confirmado), name: lugar, widget: string, required: false }
+      - { label: Imagen de portada (16:9), name: portada, widget: image, required: false }
+      - { label: Descripción de la portada, name: portada_alt, widget: string, required: false, hint: "Obligatoria si hay portada." }
+      - { label: Etiquetas, name: etiquetas, widget: list, required: false }
+      - label: Video
+        name: video
+        widget: object
+        required: false
+        fields:
+          - { label: "Id de YouTube (lo que va después de v=)", name: youtube, widget: string, required: false }
+          - { label: Imagen de vista previa, name: poster, widget: image }
+          - { label: "Duración (ISO, p. ej. PT1H30M)", name: duracion, widget: string }
+          - { label: Fecha de subida, name: subido, widget: datetime, type: date }
+      - label: Participantes
+        name: participantes
+        widget: list
+        required: false
+        hint: Solo personas confirmadas.
+        fields:
+          - { label: Nombre, name: nombre, widget: string }
+          - { label: "Rol (Ponente, Moderación…)", name: rol, widget: string, required: false }
+          - { label: "País (código de 2 letras: AR, BO, BR, CL, CO, EC, PY, PE, UY…)", name: pais, widget: string, required: false }
+      - { label: Temas tratados, name: temas, widget: list, required: false }
+      - label: Galería
+        name: galeria
+        widget: list
+        required: false
+        fields:
+          - { label: Foto, name: src, widget: image }
+          - { label: Descripción, name: alt, widget: string }
+      - { label: "Publicaciones relacionadas (nombres de archivo sin .md)", name: relacionados, widget: list, required: false }
+      - { label: "Anuncio en el Observatorio (slug del webinar, opcional)", name: evento_observatorio, widget: string, required: false }
+      - { label: Texto, name: body, widget: markdown }
+
   - name: webinars
     label: Webinars
     label_singular: Webinar

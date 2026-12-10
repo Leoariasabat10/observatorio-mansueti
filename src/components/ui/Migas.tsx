@@ -2,11 +2,12 @@ import { siteConfig } from "@site";
 
 // BreadcrumbList JSON-LD only (no visible trail: the header already shows where you are).
 // `ruta`: [name, path] pairs after Inicio, e.g. [["Actualidad", "/actualidad"], [titulo, `/actualidad/${slug}`]].
-export function Migas({ ruta }: { ruta: [string, string][] }) {
+// `raiz`: first crumb. The Asociación's pages start at the Asociación (["ASDTSS", "/asociacion"]), not at the Observatorio home.
+export function Migas({ ruta, raiz = ["Inicio", "/"] }: { ruta: [string, string][]; raiz?: [string, string] }) {
   const ld = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [["Inicio", "/"] as [string, string], ...ruta].map(([name, path], i) => ({
+    itemListElement: [raiz, ...ruta].map(([name, path], i) => ({
       "@type": "ListItem",
       position: i + 1,
       name,

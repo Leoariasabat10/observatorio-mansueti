@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { asociacion, observatorio } from "@/config/observatorio";
+import { asociacion, observatorio, ogAsociacion } from "@/config/observatorio";
 import { fundadores } from "@/content/asdtss";
 import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
-  title: "Trayectoria",
+  // ASDTSS history: titled as the Asociación, not with the Observatorio suffix of the root template.
+  title: { absolute: "Trayectoria: acta fundacional y grupo fundador | ASDTSS, Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social" },
   description: "Cómo nació la Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social «Hugo Roberto Mansueti» (ASDTSS): el acta fundacional, el grupo fundador y imágenes del camino recorrido.",
   alternates: { canonical: "/trayectoria" },
+  openGraph: { ...ogAsociacion, title: "Trayectoria de la ASDTSS", url: "/trayectoria" },
 };
 
 
@@ -41,7 +43,7 @@ function Foto({ f, prioridad = false }: { f: (typeof galeria)[number]; prioridad
 export default function Trayectoria() {
   return (
     <>
-      <Migas ruta={[["Trayectoria", "/trayectoria"]]} />
+      <Migas raiz={["ASDTSS", "/asociacion"]} ruta={[["Trayectoria", "/trayectoria"]]} />
       <section aria-labelledby="trayectoria-titulo" className="graticula border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-8 lg:pt-24 lg:pb-16">
           <h1 id="trayectoria-titulo" className="font-display text-[clamp(3rem,8.6vw,6rem)] leading-[0.9] tracking-[-0.025em] text-balance text-navy lg:col-span-8">

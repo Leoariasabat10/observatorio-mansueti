@@ -86,6 +86,26 @@ export const navSecciones = [
   { label: "Agenda Laboral Internacional", corto: "Agenda Laboral", href: "/agenda-laboral-internacional" },
 ] as const;
 
+// Navegación propia de la Asociación: el encabezado la usa en /asociacion/* (identidad separada del Observatorio).
+export const navAsociacion = [
+  { label: "La Asociación", href: "/asociacion" },
+  { label: "Nosotros", href: "/asociacion/nosotros" },
+  { label: "Actividades y eventos", href: "/asociacion/actividades" },
+  { label: "Multimedia", href: "/asociacion/multimedia" },
+  { label: "Trayectoria", href: "/trayectoria" },
+  { label: "Contacto", href: "/asociacion#contacto" },
+] as const;
+
+// Pages that belong to the ASDTSS (not to the Observatorio): header and footer switch identity here.
+// /trayectoria is the ASDTSS's own history (acta fundacional), so it lives with the Asociación.
+export const esAsociacion = (pathname: string) => pathname.startsWith("/asociacion") || pathname === "/trayectoria";
+
+// Open Graph shared by every ASDTSS page that sets its own openGraph (a page-level openGraph replaces the segment's image).
+export const ogAsociacion = {
+  siteName: "ASDTSS",
+  images: [{ url: "/asociacion/opengraph-image.jpg", width: 1200, height: 630, alt: "Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social (ASDTSS)" }],
+};
+
 // Mobile quick-access row: the editorial sections first (client request 2026-12-01), then the rest.
 export const navRapida = [
   ...navSecciones.map(({ corto, href }) => ({ label: corto, href })),

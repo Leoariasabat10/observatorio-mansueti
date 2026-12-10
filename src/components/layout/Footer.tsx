@@ -3,6 +3,7 @@ import { siteConfig } from "@site";
 import { asociacion, contact, legal, nav, navSecciones, observatorio, social } from "@/config/observatorio";
 import { ejes } from "@/lib/ejes";
 import { SocialIcon } from "@/components/ui/SocialIcon";
+import { MarcaPie } from "@/components/layout/MarcaPie";
 
 const heading = "eyebrow text-paper/70";
 const link = "text-sm text-paper/80 transition-colors hover:text-paper";
@@ -10,16 +11,7 @@ const link = "text-sm text-paper/80 transition-colors hover:text-paper";
 export function Footer() {
   return (
     <footer id="contacto" className="diferido noche grano relative scroll-mt-20 overflow-hidden text-paper">
-      {/* Editorial wordmark: the name set large across the page, honoree below. */}
-      <div className="mx-auto max-w-7xl px-5 pt-20 pb-14 lg:px-8 lg:pt-28">
-        <p className="font-display text-[clamp(3.25rem,11.5vw,10.5rem)] leading-[0.82] font-medium tracking-[-0.035em]" aria-hidden>
-          Observatorio <span className="text-sky">{observatorio.acronym}</span>
-        </p>
-        <div className="mt-8 flex flex-col gap-3 border-t border-paper/15 pt-6 sm:flex-row sm:items-baseline sm:justify-between">
-          <p className="font-display text-2xl text-gold italic sm:text-3xl">{observatorio.honoree}</p>
-          <p className="max-w-md text-sm text-paper/70">{observatorio.name}</p>
-        </div>
-      </div>
+      <MarcaPie />
       <div className="mx-auto grid max-w-7xl gap-12 px-5 pb-16 sm:grid-cols-2 lg:grid-cols-12 lg:px-8">
         <div className="sm:col-span-2 lg:col-span-4">
           <p className="max-w-sm text-sm leading-relaxed text-paper/70">{observatorio.mission}</p>
@@ -79,11 +71,14 @@ export function Footer() {
               <a href={`mailto:${contact.email}`} className={`${link} break-all`}>{contact.email}</a>
             </p>
           </address>
-          <h2 className={`${heading} mt-10`}>Entidad matriz</h2>
+          <h2 className={`${heading} mt-10`}>La Asociación ({asociacion.acronym})</h2>
           <p className="mt-4 text-sm leading-relaxed text-paper/80">
             <Link href={asociacion.url} className={`${link} underline underline-offset-4`}>
               {asociacion.name}
             </Link>
+            <span className="mt-1 block">
+              <Link href="/asociacion/actividades" className={link}>Actividades y eventos de la {asociacion.acronym}</Link>
+            </span>
             <span className="mt-1 block">
               <a href={asociacion.facebook} target="_blank" rel="noopener" className={link}>Facebook de la {asociacion.acronym}</a>
             </span>

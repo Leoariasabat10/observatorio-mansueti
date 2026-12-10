@@ -22,31 +22,3 @@ export const objetivos = [
   "Difundir la actualidad laboral sudamericana a través de su Observatorio y de la publicación Latitud Sudamericana: Pensamiento Jurídico.",
   "Impulsar actividades académicas en los países miembros, como las propuestas en el acta fundacional para Argentina, Brasil, Bolivia y Colombia.",
 ];
-
-// Cada tarjeta enlaza a una sección real del sitio.
-export const actividades: { titulo: string; texto: string; href?: string; enlace?: string }[] = [
-  {
-    titulo: "Encuentros académicos",
-    texto: "Conversatorios virtuales con ponentes de varios países. El primero, el 4 de diciembre de 2026, compara la prestación de fin de año en nueve países de Sudamérica.",
-    href: "/programa-academico",
-    enlace: "Ver el programa académico",
-  },
-  {
-    titulo: "Congresos",
-    texto: "Participación de sus miembros en congresos internacionales de la especialidad, en Sudamérica, Centroamérica y el resto del mundo.",
-    href: "/agenda-laboral-internacional",
-    enlace: "Ver la agenda internacional",
-  },
-  {
-    titulo: "Latitud Sudamericana",
-    texto: "Publicación de la Asociación con la actualización de noticias laborales de cada país de Sudamérica.",
-    href: "/latitud-sudamericana",
-    enlace: "Leer Latitud Sudamericana",
-  },
-  {
-    titulo: "Observatorio",
-    texto: "Iniciativa de análisis, investigación y formación de la Asociación, que sigue los eventos, debates y decisiones del mundo del trabajo en la región.",
-    href: "/",
-    enlace: "Ir al Observatorio ASDTSS",
-  },
-];
