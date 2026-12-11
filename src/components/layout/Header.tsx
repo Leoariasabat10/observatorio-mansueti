@@ -28,17 +28,34 @@ export function Header() {
 
   return (
     <>
-      <div className="hidden bg-navy-deep text-paper/80 md:block">
-        <div className="mx-auto flex h-9 max-w-7xl items-center px-8 text-xs">
-          {enAsociacion ? (
-            <Link href="/" className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
-              {observatorio.shortName}: investigación y análisis laboral de la Asociación →
-            </Link>
-          ) : (
-            <Link href={asociacion.url} className="inline-flex items-center gap-1.5 transition-colors hover:text-paper">
-              Una iniciativa de la {asociacion.name} ({asociacion.acronym})
-            </Link>
-          )}
+      {/* Entity switcher: the site holds two institutions on one domain. Visible at every size; the indicator slides and,
+          where View Transitions exist, the header is swept in from the side of the entity being entered (globals.css, "cambio"). */}
+      <div style={{ viewTransitionName: "selector-entidad" }} className="bg-navy-deep text-paper/80">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 lg:px-8">
+          <p className="hidden truncate py-2.5 text-xs md:block">
+            {enAsociacion
+              ? `El ${observatorio.shortName} es la iniciativa de investigación de la Asociación.`
+              : `Una iniciativa de la ${asociacion.name} (${asociacion.acronym}).`}
+          </p>
+          <nav aria-label="Cambiar de sitio" className="w-full py-1.5 md:w-auto">
+            <ul data-entidad={enAsociacion ? "asociacion" : "observatorio"} className="selector-entidad relative grid grid-cols-2 rounded-full bg-white/10 p-1 text-xs font-semibold">
+              {[
+                { id: "observatorio", label: "Observatorio", href: "/", activo: !enAsociacion },
+                { id: "asociacion", label: `Asociación ${asociacion.acronym}`, href: asociacion.url, activo: enAsociacion },
+              ].map((e) => (
+                <li key={e.id} className="relative z-10">
+                  <Link
+                    href={e.href}
+                    aria-current={e.activo ? "true" : undefined}
+                    transitionTypes={[`a-${e.id}`]}
+                    className={`flex min-h-9 items-center justify-center rounded-full px-4 whitespace-nowrap transition-colors duration-300 ${e.activo ? (e.id === "asociacion" ? "text-heritage" : "text-navy") : "text-paper/80 hover:text-paper"}`}
+                  >
+                    {e.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </div>
       <header style={{ viewTransitionName: "site-header" }} className={`sticky top-0 z-40 border-b border-rule bg-card/95 backdrop-blur ${enAsociacion ? "border-t-[3px] border-t-heritage" : ""}`} onClick={(e) => (e.target as HTMLElement).closest("a") && setOpen(false)}>

@@ -199,7 +199,7 @@ export default function Asociacion() {
                 Investigación, análisis y formación: sigue la legislación, el empleo y el derecho colectivo del trabajo en cada país de Sudamérica.
               </p>
             </div>
-            <Link href="/" className="enlace inline-flex items-center gap-1.5 text-sm lg:col-span-4 lg:justify-self-end">
+            <Link href="/" transitionTypes={["a-observatorio"]} className="enlace inline-flex items-center gap-1.5 text-sm lg:col-span-4 lg:justify-self-end">
               Ir al Observatorio
               <ArrowRight className="size-3.5" aria-hidden />
             </Link>

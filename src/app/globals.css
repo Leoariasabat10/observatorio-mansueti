@@ -402,7 +402,72 @@
 ::view-transition-new(site-header) {
   animation: none;
 }
+/* Entity switcher (Header): white indicator behind the active half; it slides when the site changes. */
+.selector-entidad::before {
+  content: "";
+  position: absolute;
+  inset: 0.25rem auto 0.25rem 0.25rem;
+  width: calc(50% - 0.25rem);
+  border-radius: 9999px;
+  background: var(--color-card);
+  box-shadow: 0 1px 2px rgb(3 23 74 / 0.35);
+  transition: translate 450ms var(--ease-out-strong);
+}
+.selector-entidad[data-entidad="asociacion"]::before {
+  translate: 100% 0;
+}
+/* The bar is its own live layer during page transitions, so the indicator slide is visible instead of crossfaded. */
+::view-transition-group(selector-entidad),
+::view-transition-new(selector-entidad) {
+  animation: none;
+}
+::view-transition-old(selector-entidad) {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Entering the other institution: the new header is swept in from the side of the switcher half that was chosen. */
+  html:active-view-transition-type(a-asociacion)::view-transition-new(site-header) {
+    animation: barrido-derecha 520ms var(--ease-out-strong) both;
+  }
+  html:active-view-transition-type(a-observatorio)::view-transition-new(site-header) {
+    animation: barrido-izquierda 520ms var(--ease-out-strong) both;
+  }
+  /* Changing institution: the old page leaves fast so its ghost does not slide under the sweep. */
+  html:active-view-transition-type(a-asociacion)::view-transition-old(*),
+  html:active-view-transition-type(a-observatorio)::view-transition-old(*) {
+    animation-duration: 140ms;
+  }
+  /* The outgoing header (another height, another identity) fades instead of lingering under the sweep. */
+  html:active-view-transition-type(a-asociacion)::view-transition-old(site-header),
+  html:active-view-transition-type(a-observatorio)::view-transition-old(site-header) {
+    animation: desvanecer 260ms var(--ease-out-strong) both;
+  }
+  @keyframes desvanecer {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes barrido-derecha {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+  @keyframes barrido-izquierda {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .selector-entidad::before {
+    transition: none;
+  }
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

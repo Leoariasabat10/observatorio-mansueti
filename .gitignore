@@ -55,6 +55,7 @@ next-env.d.ts
 /data/actualidad/originales/*
 !/data/actualidad/originales/.gitkeep
 /data/actualidad/lotes/
+/data/facebook/
 
 # Material privado o de trabajo en la raíz: nunca al repositorio ni al despliegue
 /*recovery-codes*

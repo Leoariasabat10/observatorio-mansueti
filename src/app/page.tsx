@@ -319,7 +319,7 @@ export default function Inicio() {
           <div className="lg:col-span-7">
             <div className="revelar max-w-[36em] space-y-5 text-[1.0625rem] leading-relaxed text-navy">
               <p>
-                El Observatorio de la <Link href={asociacion.url} className="underline decoration-gold underline-offset-4 hover:text-blue">{asociacion.name}</Link> sigue los eventos, debates y decisiones que marcan el mundo del trabajo en Latinoamérica y en
+                El Observatorio de la <Link href={asociacion.url} transitionTypes={["a-asociacion"]} className="underline decoration-gold underline-offset-4 hover:text-blue">{asociacion.name}</Link> sigue los eventos, debates y decisiones que marcan el mundo del trabajo en Latinoamérica y en
                 Colombia, y los registra en una bitácora abierta.
               </p>
               <p className="text-muted">
