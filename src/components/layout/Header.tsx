@@ -64,8 +64,8 @@ export function Header() {
           </Link>
           )}
 
-          <nav aria-label="Principal" className="hidden lg:block">
-            <ul className="flex items-center gap-8 whitespace-nowrap">
+          <nav aria-label="Principal" className="hidden xl:block">
+            <ul className="flex items-center gap-5 whitespace-nowrap 2xl:gap-8">
               {principal.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} aria-current={current(item.href)} className="nav-link">
@@ -80,7 +80,7 @@ export function Header() {
             href={contact.whatsapp}
             target="_blank"
             rel="noopener"
-            className="hidden shrink-0 items-center gap-2 rounded-sm bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue lg:inline-flex"
+            className="hidden shrink-0 items-center gap-2 rounded-sm bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue xl:inline-flex"
           >
             <MessageCircle className="size-4" aria-hidden />
             WhatsApp
@@ -88,7 +88,7 @@ export function Header() {
 
           <button
             type="button"
-            className="grid size-11 shrink-0 place-items-center rounded-sm border border-rule text-navy lg:hidden"
+            className="grid size-11 shrink-0 place-items-center rounded-sm border border-rule text-navy xl:hidden"
             aria-expanded={open}
             aria-controls="menu-movil"
             onClick={() => setOpen((o) => !o)}
@@ -122,7 +122,7 @@ export function Header() {
           </ul>
         </nav>
 
-        <nav id="menu-movil" aria-label="Menú móvil" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-rule bg-card lg:hidden">
+        <nav id="menu-movil" aria-label="Menú móvil" hidden={!open} className="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-t border-rule bg-card xl:hidden">
           {(enAsociacion
             ? [{ titulo: asociacion.acronym, items: navAsociacion }, { titulo: "Observatorio", items: [{ label: `Ir al ${observatorio.shortName}`, href: "/" }] }]
             : [

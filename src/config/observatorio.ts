@@ -74,6 +74,7 @@ export const nav = [
   { label: "Trayectoria", href: "/trayectoria" },
   { label: "Actualidad", href: "/actualidad" },
   { label: "Publicaciones y Boletines", href: "/publicaciones" },
+  { label: "Jóvenes", href: "/jovenes" },
   { label: "Contacto", href: "#contacto" },
 ] as const;
 
@@ -112,6 +113,7 @@ export const navRapida = [
   { label: "Actualidad", href: "/actualidad" },
   { label: "Programa académico", href: "/programa-academico" },
   { label: "Publicaciones", href: "/publicaciones" },
+  { label: "Jóvenes", href: "/jovenes" },
   { label: "Trayectoria", href: "/trayectoria" },
 ] as const;
 

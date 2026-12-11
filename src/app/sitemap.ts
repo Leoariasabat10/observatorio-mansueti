@@ -58,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...getEdiciones().map((e) => ({ url: `${siteConfig.url}/latitud-sudamericana/${e.slug}`, priority: 0.6 })),
     { url: `${siteConfig.url}/actualidad`, priority: 0.8 },
     { url: `${siteConfig.url}/publicaciones`, priority: 0.8 },
+    { url: `${siteConfig.url}/jovenes`, priority: 0.7 },
     ...getActualidad()
       .filter((n) => !n.ejemplo)
       .map((n) => ({ url: `${siteConfig.url}/actualidad/${n.slug}`, lastModified: new Date(n.fecha) })),
