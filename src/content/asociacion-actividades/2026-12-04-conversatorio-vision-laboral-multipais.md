@@ -11,12 +11,12 @@ portada: /asociacion/actividades/2026-12-04-conversatorio-vision-laboral-multipa
 portada_alt: "Portada del conversatorio Visión laboral multipaís: aguinaldo, gratificación y prima navideña, 4 de diciembre de 2026, ASDTSS."
 etiquetas: [conversatorio, derecho laboral comparado, aguinaldo, prima de servicios, gratificación]
 evento_observatorio: 2026-12-04-vision-laboral-multipais
-# El video se publica cuando la ASDTSS autorice la difusión de la grabación y exista su id de YouTube (ver docs/asociacion/CONFERENCIA-4-DIC.md).
+# Difusión autorizada por la ASDTSS (2026-12-11). Versión 720p sin el panel de asistentes, alojada en Vercel Blob (store asdtss-videos). Si se sube a YouTube: poner su id en "youtube" y borrar "archivo".
 video:
-  youtube: ""
+  archivo: https://yrooiw9qajdnvq5u.public.blob.vercel-storage.com/asociacion/conversatorio-vision-laboral-multipais-2026-12-04.mp4
   poster: /asociacion/actividades/2026-12-04-conversatorio-vision-laboral-multipais/portada.webp
   duracion: PT2H7M49S
-  subido: 2026-12-10
+  subido: 2026-12-11
 participantes:
   - { nombre: "Mauricio César Arese", rol: "Ponente", pais: AR }
   - { nombre: "Domingos Savio Zainaghi", rol: "Ponente", pais: BR }

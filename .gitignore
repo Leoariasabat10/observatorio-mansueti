@@ -67,3 +67,5 @@ next-env.d.ts
 /flyer orden/
 /flyers_conversatorios/
 /TRAYECTORIA/
+
+.env*
