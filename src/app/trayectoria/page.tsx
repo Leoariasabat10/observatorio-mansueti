@@ -16,20 +16,40 @@ export const metadata: Metadata = {
 
 const CRED = "Archivo institucional de la ASDTSS.";
 // Los pies de foto solo repiten lo que se lee en las propias imágenes (pantallas y carteles).
-const galeria: { src: string; w: number; h: number; alt: string; pie: string }[] = [
-  { src: "panel-iv", w: 1600, h: 1462, alt: "Cuatro personas de pie sostienen certificados de participación frente a una pantalla con el Panel IV del congreso.", pie: "Panel IV, «La atomización del empleo y la erosión del contrato de trabajo tradicional». En pantalla: moderador Fernando Heisecke (Paraguay); Augusto Valenzuela (Guatemala), Tatiana Concepción Fiore de Almeida (Brasil) y César Arese (Argentina)." },
-  { src: "panel-despidos-algoritmicos", w: 1600, h: 1066, alt: "Cuatro personas posan con certificados de participación frente a una pantalla del panel sobre despidos algorítmicos.", pie: "Panel «Despidos algorítmicos, scoring laboral y tutela judicial efectiva». En pantalla: moderadora María del Pilar Callizo (Paraguay); Luis Fernando Rodríguez (México), Vanahi Bello (República Dominicana) y Carlos Toselli (Argentina)." },
-  { src: "panel-certificados", w: 1600, h: 897, alt: "Cuatro mujeres sostienen certificados de participación frente a una pantalla con tres nombres numerados.", pie: "Participantes de un panel del congreso. En pantalla: Luciana Aboim Machado, Juana María Montenegro y Verónica López." },
-  { src: "sala-trabajo-digital", w: 1600, h: 1066, alt: "Una persona habla desde un atril ante un auditorio; al fondo, una pantalla y banderas de varios países.", pie: "Sesión «Trabajo Digital y Seguridad Social en la Era Algorítmica – Humanizar la Innovación»." },
-  { src: "sala-plenaria", w: 1600, h: 1066, alt: "Auditorio lleno con una oradora en el atril a la izquierda y público sentado a la derecha.", pie: "Sala del congreso durante una intervención." },
-  { src: "congreso-atril", w: 1200, h: 1600, alt: "Una oradora habla desde un atril frente a una pantalla del XXIII Congreso Iberoamericano en Asunción, Paraguay.", pie: "XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», Asunción, Paraguay." },
-  { src: "intervencion-atril", w: 900, h: 900, alt: "Un hombre de traje habla ante un micrófono en un atril, con una escarapela en la solapa.", pie: "Intervención en el congreso." },
-  { src: "encuentro-cinco", w: 1392, h: 1600, alt: "Cinco hombres de traje posan juntos en un vestíbulo de mármol; varios llevan una escarapela.", pie: "Encuentro entre participantes del congreso." },
-  { src: "encuentro-vestibulo", w: 752, h: 1632, alt: "Tres personas posan juntas en un vestíbulo de mármol; dos llevan una escarapela.", pie: "Encuentro entre participantes del congreso." },
-  { src: "asistentes-sala", w: 960, h: 960, alt: "Cuatro personas sentadas en una sala posan para una fotografía; una lleva una bolsa del congreso.", pie: "Asistentes antes de una sesión del congreso." },
+type FotoT = { src: string; w: number; h: number; alt: string; pie: string };
+// Galería por grupos, en el orden en que se muestran.
+const grupos: { titulo: string; fotos: FotoT[] }[] = [
+  {
+    titulo: "Sesiones y trabajo",
+    fotos: [
+      { src: "sesion-de-trabajo", w: 1600, h: 900, alt: "Una veintena de personas sentadas alrededor de una gran mesa en U, en una sala con retratos enmarcados en la pared; sobre la mesa, computadoras portátiles y papeles.", pie: "Sesión de trabajo en torno a una mesa, con participantes de varios países." },
+      { src: "sala-trabajo-digital", w: 1600, h: 1066, alt: "Una persona habla desde un atril ante un auditorio; al fondo, una pantalla y banderas de varios países.", pie: "Sesión «Trabajo Digital y Seguridad Social en la Era Algorítmica – Humanizar la Innovación»." },
+      { src: "sala-plenaria", w: 1600, h: 1066, alt: "Auditorio lleno con una oradora en el atril a la izquierda y público sentado a la derecha.", pie: "Sala del congreso durante una intervención." },
+      { src: "congreso-atril", w: 1200, h: 1600, alt: "Una oradora habla desde un atril frente a una pantalla del XXIII Congreso Iberoamericano en Asunción, Paraguay.", pie: "XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», Asunción, Paraguay." },
+      { src: "intervencion-atril", w: 900, h: 900, alt: "Un hombre de traje habla ante un micrófono en un atril, con una escarapela en la solapa.", pie: "Intervención en el congreso." },
+    ],
+  },
+  {
+    titulo: "Paneles",
+    fotos: [
+      { src: "panel-iv", w: 1600, h: 1462, alt: "Cuatro personas de pie sostienen certificados de participación frente a una pantalla con el Panel IV del congreso.", pie: "Panel IV, «La atomización del empleo y la erosión del contrato de trabajo tradicional». En pantalla: moderador Fernando Heisecke (Paraguay); Augusto Valenzuela (Guatemala), Tatiana Concepción Fiore de Almeida (Brasil) y César Arese (Argentina)." },
+      { src: "panel-despidos-algoritmicos", w: 1600, h: 1066, alt: "Cuatro personas posan con certificados de participación frente a una pantalla del panel sobre despidos algorítmicos.", pie: "Panel «Despidos algorítmicos, scoring laboral y tutela judicial efectiva». En pantalla: moderadora María del Pilar Callizo (Paraguay); Luis Fernando Rodríguez (México), Vanahi Bello (República Dominicana) y Carlos Toselli (Argentina)." },
+      { src: "panel-certificados", w: 1600, h: 897, alt: "Cuatro mujeres sostienen certificados de participación frente a una pantalla con tres nombres numerados.", pie: "Participantes de un panel del congreso. En pantalla: Luciana Aboim Machado, Juana María Montenegro y Verónica López." },
+    ],
+  },
+  {
+    titulo: "Encuentros",
+    fotos: [
+      { src: "encuentro-banderas", w: 1200, h: 1600, alt: "Tres hombres de traje posan de pie frente a una fila de banderas de países americanos, entre ellas las de México, Argentina, Costa Rica, Bolivia y Paraguay.", pie: "Encuentro frente a las banderas de los países participantes." },
+      { src: "encuentro-cinco", w: 1392, h: 1600, alt: "Cinco hombres de traje posan juntos en un vestíbulo de mármol; varios llevan una escarapela.", pie: "Encuentro entre participantes del congreso." },
+      { src: "encuentro-vestibulo", w: 752, h: 1632, alt: "Tres personas posan juntas en un vestíbulo de mármol; dos llevan una escarapela.", pie: "Encuentro entre participantes del congreso." },
+      { src: "asistentes-sala", w: 960, h: 960, alt: "Cuatro personas sentadas en una sala posan para una fotografía; una lleva una bolsa del congreso.", pie: "Asistentes antes de una sesión del congreso." },
+      { src: "retrato", w: 441, h: 441, alt: "Retrato de un hombre sonriente de cabello canoso, con saco gris claro y camisa azul.", pie: "Retrato de un participante." },
+    ],
+  },
 ];
 
-function Foto({ f, prioridad = false }: { f: (typeof galeria)[number]; prioridad?: boolean }) {
+function Foto({ f, prioridad = false }: { f: FotoT; prioridad?: boolean }) {
   return (
     <figure>
       <div className="overflow-hidden rounded-sm border border-rule bg-card">
@@ -136,7 +156,7 @@ export default function Creacion() {
             <h2 id="imagenes" className="font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] text-navy">
               Imágenes del camino
             </h2>
-            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Fotografías del XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», Asunción, Paraguay.</p>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Archivo fotográfico de la Asociación, ordenado en sesiones, paneles y encuentros. Buena parte corresponde al XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», en Asunción, Paraguay.</p>
 
             <figure className="mt-12">
               <div className="overflow-hidden rounded-sm border border-rule bg-card">
@@ -145,13 +165,21 @@ export default function Creacion() {
               <figcaption className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">Fotografía grupal de participantes. {CRED}</figcaption>
             </figure>
 
-            <ul className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-              {galeria.map((f) => (
-                <li key={f.src}>
-                  <Foto f={f} />
-                </li>
-              ))}
-            </ul>
+            {grupos.map((g) => (
+              <section key={g.titulo} aria-labelledby={`grupo-${g.fotos[0].src}`} className="mt-16 border-t border-rule pt-8">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 id={`grupo-${g.fotos[0].src}`} className="font-display text-2xl text-navy sm:text-3xl">{g.titulo}</h3>
+                  <p className="text-sm tabular-nums text-muted">{g.fotos.length} fotografías</p>
+                </div>
+                <ul className="mt-8 columns-1 gap-8 sm:columns-2 lg:columns-3">
+                  {g.fotos.map((f) => (
+                    <li key={f.src} className="mb-10 break-inside-avoid">
+                      <Foto f={f} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
             <p className="mt-12 text-sm text-muted">{CRED}</p>
           </div>
         </section>
