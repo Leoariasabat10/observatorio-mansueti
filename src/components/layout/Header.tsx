@@ -63,7 +63,7 @@ export function Header() {
           {enAsociacion ? (
             <Link href={asociacion.url} className="flex min-w-0 items-center gap-3">
               <span className="font-display text-[1.7rem] leading-none font-medium tracking-[0.02em] text-heritage sm:text-[2rem]">{asociacion.acronym}</span>
-              <span className="min-w-0 border-l border-rule pl-3 text-[0.78rem] leading-tight text-navy sm:text-[0.85rem]">
+              <span className="min-w-0 border-l border-rule pl-3 text-[0.78rem] leading-snug text-navy sm:text-[0.85rem]">
                 <span className="block max-w-[17rem] font-semibold">{asociacion.name}</span>
                 <span className="sr-only">, inicio de la Asociación</span>
               </span>

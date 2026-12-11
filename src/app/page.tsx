@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PuenteAsociacion } from "@/components/layout/Puente";
 import Link from "next/link";
 import { ArrowRight, ChartLine, Mail, MessageCircle, Scale, Users } from "lucide-react";
 import ambitos from "@/content/ambitos.json";
@@ -404,6 +405,8 @@ export default function Inicio() {
       </div>
 
       {/* Contact */}
+      <PuenteAsociacion />
+
       <section aria-labelledby="escribanos" className="diferido border-t border-rule bg-paper">
         <div className="revelar mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:px-8">
           <div className="lg:col-span-6">

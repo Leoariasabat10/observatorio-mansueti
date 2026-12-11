@@ -43,6 +43,7 @@
   /* Blue on navy is 2.9:1, under the 3:1 a focus ring needs: dark surfaces use gold (9.4:1). */
   .noche :focus-visible,
   .bg-navy :focus-visible,
+  .bg-navy-deep :focus-visible,
   footer :focus-visible {
     outline-color: var(--color-gold);
   }

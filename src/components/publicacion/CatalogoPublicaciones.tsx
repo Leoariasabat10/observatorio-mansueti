@@ -77,7 +77,7 @@ export function CatalogoPublicaciones({ publicaciones }: { publicaciones: Public
             <select
               value={anio ?? ""}
               onChange={(ev) => actualizar({ anio: ev.target.value || null })}
-              className="rounded-sm border border-rule bg-card px-3 py-2 text-sm font-semibold text-navy"
+              className="rounded-sm border border-rule bg-card px-3 py-2 text-base font-semibold text-navy sm:text-sm"
             >
               <option value="">Todos</option>
               {anios.map((a) => (

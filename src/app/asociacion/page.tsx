@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Mail, MessageCircle } from "lucide-react";
+import { ArrowRight, CalendarClock, Mail, MessageCircle } from "lucide-react";
 import { siteConfig } from "@site";
 import { asociacion, contact, observatorio } from "@/config/observatorio";
 import { descripcion, objetivos, quienesSomos } from "@/content/asociacion";
 import { getActividades, proximas, realizadas } from "@/lib/asociacion";
 import { TarjetaActividad } from "@/components/asociacion/Actividad";
 import { VideoMensaje } from "@/components/inicio/VideoMensaje";
+import { PuenteObservatorio } from "@/components/layout/Puente";
 import mensaje from "@/content/video-mensaje.json";
 
 const titulo = `${asociacion.name} (${asociacion.acronym})`;
@@ -118,10 +119,24 @@ export default function Asociacion() {
               ))}
             </ul>
           ) : (
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-              La próxima actividad se anunciará aquí y en el{" "}
-              <a href={asociacion.facebook} target="_blank" rel="noopener" className="enlace">Facebook de la {asociacion.acronym}</a>.
-            </p>
+            <div className="graticula mt-8 grid gap-8 rounded-sm border border-rule bg-card p-7 sm:p-10 lg:grid-cols-12 lg:items-center">
+              <div className="flex items-start gap-5 lg:col-span-7">
+                <CalendarClock className="mt-1 size-8 shrink-0 text-heritage" strokeWidth={1.5} aria-hidden />
+                <div>
+                  <p className="font-display text-[1.6rem] leading-tight text-navy">La próxima convocatoria está en preparación</p>
+                  <p className="mt-2 max-w-lg leading-relaxed text-muted text-pretty">
+                    Se anunciará aquí y en el Facebook de la {asociacion.acronym}. Si quiere recibir el aviso, escríbanos por WhatsApp.
+                  </p>
+                </div>
+              </div>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-5 lg:justify-end">
+                <a href={`${contact.whatsapp}?text=${encodeURIComponent(`Hola, quiero recibir el aviso de la próxima actividad de la ${asociacion.acronym}.`)}`} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-sm bg-navy px-5 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue">
+                  <MessageCircle className="size-4" aria-hidden />
+                  Avisarme por WhatsApp
+                </a>
+                <a href={asociacion.facebook} target="_blank" rel="noopener" className="enlace text-sm font-semibold text-navy">Seguir en Facebook</a>
+              </div>
+            </div>
           )}
         </section>
 
@@ -190,21 +205,7 @@ export default function Asociacion() {
           </div>
         </section>
 
-        <section aria-labelledby="observatorio" className="mx-auto max-w-7xl px-5 pt-16 lg:px-8 lg:pt-20">
-          <div className="grid gap-6 rounded-sm border border-rule bg-card p-7 lg:grid-cols-12 lg:items-center lg:p-10">
-            <div className="lg:col-span-8">
-              <p className="eyebrow text-blue">Iniciativa de la Asociación</p>
-              <h2 id="observatorio" className="mt-3 font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.1] text-navy">{observatorio.shortName}</h2>
-              <p className="mt-3 max-w-2xl leading-relaxed text-muted">
-                Investigación, análisis y formación: sigue la legislación, el empleo y el derecho colectivo del trabajo en cada país de Sudamérica.
-              </p>
-            </div>
-            <Link href="/" transitionTypes={["a-observatorio"]} className="enlace inline-flex items-center gap-1.5 text-sm lg:col-span-4 lg:justify-self-end">
-              Ir al Observatorio
-              <ArrowRight className="size-3.5" aria-hidden />
-            </Link>
-          </div>
-        </section>
+        <PuenteObservatorio />
 
         <section id="contacto" aria-labelledby="contacto-asociacion" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="contacto-asociacion" className={h2}>Contacto de la Asociación</h2>
