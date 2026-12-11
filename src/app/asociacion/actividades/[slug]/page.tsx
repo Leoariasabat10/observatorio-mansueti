@@ -150,7 +150,7 @@ export default async function ActividadPage({ params }: PageProps<"/asociacion/a
           ) : (
             a.portada && (
               <figure className="relative aspect-video overflow-hidden rounded-sm bg-navy-deep sombra-larga">
-                <Image src={a.portada.src} alt={a.portada.alt} fill priority sizes="(min-width:1024px) 960px, 100vw" className="object-cover" />
+                <Image src={a.portada.src} alt={a.portada.alt} fill priority sizes="(min-width:1024px) 960px, 100vw" className="object-contain" />
               </figure>
             )
           )}
@@ -230,7 +230,8 @@ export default async function ActividadPage({ params }: PageProps<"/asociacion/a
           <section aria-labelledby="relacionadas" className="border-t border-rule">
             <div className="mx-auto max-w-7xl px-5 py-16 lg:px-8">
               <h2 id="relacionadas" className="font-display text-3xl text-navy">Más actividades de la Asociación</h2>
-              <ul className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+              {/* Width follows the count, so a short list never leaves an empty grey cell. */}
+              <ul className={`mt-8 grid gap-px border border-rule bg-rule md:grid-cols-2 ${relacionadas.length > 2 ? "lg:grid-cols-3" : ""} ${relacionadas.length === 1 ? "md:grid-cols-1 md:max-w-md" : ""}`}>
                 {relacionadas.map((o) => (
                   <li key={o.slug}><TarjetaActividad a={o} /></li>
                 ))}
