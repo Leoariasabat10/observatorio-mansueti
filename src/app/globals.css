@@ -432,10 +432,11 @@
   html:active-view-transition-type(a-observatorio)::view-transition-new(site-header) {
     animation: barrido-izquierda 520ms var(--ease-out-strong) both;
   }
-  /* Changing institution: the old page leaves fast so its ghost does not slide under the sweep. */
-  html:active-view-transition-type(a-asociacion)::view-transition-old(*),
-  html:active-view-transition-type(a-observatorio)::view-transition-old(*) {
-    animation-duration: 140ms;
+  /* Changing institution: page content crossfades in place (no slide between pages of different height), so the
+     header sweep carries the change. Named layers keep their own rules (more specific). */
+  html:active-view-transition-type(a-asociacion)::view-transition-group(*),
+  html:active-view-transition-type(a-observatorio)::view-transition-group(*) {
+    animation: none;
   }
   /* The outgoing header (another height, another identity) fades instead of lingering under the sweep. */
   html:active-view-transition-type(a-asociacion)::view-transition-old(site-header),
