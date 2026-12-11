@@ -7,10 +7,10 @@ import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
   // ASDTSS history: titled as the Asociación, not with the Observatorio suffix of the root template.
-  title: { absolute: "Trayectoria: acta fundacional y grupo fundador | ASDTSS, Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social" },
-  description: "Cómo nació la Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social «Hugo Roberto Mansueti» (ASDTSS): el acta fundacional, el grupo fundador y imágenes del camino recorrido.",
+  title: { absolute: "Creación de la Asociación y el Observatorio: acta fundacional y grupo fundador | ASDTSS, Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social" },
+  description: "Cómo nacieron el Observatorio y la Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social «Hugo Roberto Mansueti» (ASDTSS): el acta fundacional, el grupo fundador y imágenes del camino recorrido.",
   alternates: { canonical: "/trayectoria" },
-  openGraph: { ...ogAsociacion, title: "Trayectoria de la ASDTSS", url: "/trayectoria" },
+  openGraph: { ...ogAsociacion, title: "Creación de la ASDTSS y su Observatorio", url: "/trayectoria" },
 };
 
 
@@ -40,17 +40,17 @@ function Foto({ f, prioridad = false }: { f: (typeof galeria)[number]; prioridad
   );
 }
 
-export default function Trayectoria() {
+export default function Creacion() {
   return (
     <>
-      <Migas raiz={["ASDTSS", "/asociacion"]} ruta={[["Trayectoria", "/trayectoria"]]} />
+      <Migas raiz={["ASDTSS", "/asociacion"]} ruta={[["Creación", "/trayectoria"]]} />
       <section aria-labelledby="trayectoria-titulo" className="graticula border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-8 lg:pt-24 lg:pb-16">
           <h1 id="trayectoria-titulo" className="font-display text-[clamp(3rem,8.6vw,6rem)] leading-[0.9] tracking-[-0.025em] text-balance text-navy lg:col-span-8">
-            Trayectoria
+            Creación
           </h1>
           <div className="lg:col-span-4 lg:border-l lg:border-rule lg:pl-8">
-            <p className="max-w-sm text-lg leading-relaxed text-muted">Así nació la Asociación a la que pertenece el Observatorio, quiénes la fundaron y algunas imágenes del camino recorrido.</p>
+            <p className="max-w-sm text-lg leading-relaxed text-muted">Cómo nacieron la Asociación y su Observatorio: el acta fundacional, quiénes la fundaron y las primeras imágenes del camino.</p>
           </div>
         </div>
       </section>
@@ -98,10 +98,10 @@ export default function Trayectoria() {
         <section aria-labelledby="observatorio" className="border-y border-rule bg-card">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 py-14 lg:grid-cols-12 lg:gap-14 lg:px-8">
             <h2 id="observatorio" className="font-display text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.1] text-navy lg:col-span-5">
-              Y el Observatorio
+              El nacimiento del Observatorio
             </h2>
             <p className="max-w-[38em] text-lg leading-relaxed text-muted lg:col-span-7">
-              El Observatorio es la iniciativa de análisis, investigación y formación de la Asociación. Sigue los eventos, debates y decisiones del mundo del trabajo en Sudamérica y los comparte en su programa académico, en la sección de actualidad y en Latitud Sudamericana: Pensamiento Jurídico.
+              El Observatorio nace dentro de la Asociación como su iniciativa de análisis, investigación y formación. Sigue los eventos, debates y decisiones del mundo del trabajo en Sudamérica y los comparte en su programa académico, en la sección de actualidad y en Latitud Sudamericana: Pensamiento Jurídico.
             </p>
           </div>
         </section>

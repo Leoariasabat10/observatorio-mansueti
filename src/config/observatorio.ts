@@ -71,10 +71,9 @@ export const team = [
 export const nav = [
   { label: "Observatorio", href: "/" },
   { label: "Programa académico", href: "/programa-academico" },
-  { label: "Trayectoria", href: "/trayectoria" },
+  { label: "Creación", href: "/trayectoria" },
   { label: "Actualidad", href: "/actualidad" },
   { label: "Publicaciones y Boletines", href: "/publicaciones" },
-  { label: "Jóvenes", href: "/jovenes" },
   { label: "Contacto", href: "#contacto" },
 ] as const;
 
@@ -85,6 +84,7 @@ export const navSecciones = [
   { label: "Voces del Derecho del Trabajo Sudamérica", corto: "Voces del Derecho", href: "/voces" },
   { label: "Latitud Sudamericana: Pensamiento Jurídico", corto: "Latitud Sudamericana", href: "/latitud-sudamericana" },
   { label: "Agenda Laboral Internacional", corto: "Agenda Laboral", href: "/agenda-laboral-internacional" },
+  { label: "Jóvenes", corto: "Jóvenes", href: "/jovenes" },
 ] as const;
 
 // Navegación propia de la Asociación: el encabezado la usa en /asociacion/* (identidad separada del Observatorio).
@@ -93,7 +93,7 @@ export const navAsociacion = [
   { label: "Nosotros", href: "/asociacion/nosotros" },
   { label: "Actividades y eventos", href: "/asociacion/actividades" },
   { label: "Multimedia", href: "/asociacion/multimedia" },
-  { label: "Trayectoria", href: "/trayectoria" },
+  { label: "Creación", href: "/trayectoria" },
   { label: "Contacto", href: "/asociacion#contacto" },
 ] as const;
 
@@ -113,8 +113,7 @@ export const navRapida = [
   { label: "Actualidad", href: "/actualidad" },
   { label: "Programa académico", href: "/programa-academico" },
   { label: "Publicaciones", href: "/publicaciones" },
-  { label: "Jóvenes", href: "/jovenes" },
-  { label: "Trayectoria", href: "/trayectoria" },
+  { label: "Creación", href: "/trayectoria" },
 ] as const;
 
 export const legal = {

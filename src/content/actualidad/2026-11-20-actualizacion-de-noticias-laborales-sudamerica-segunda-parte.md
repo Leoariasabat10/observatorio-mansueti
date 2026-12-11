@@ -29,3 +29,5 @@ Segunda parte de la actualización de noticias laborales de Sudamérica de novie
 ![Diapositiva «Surinam»: nuevo salario mínimo de SRD 61,25 por hora, junto a casas coloniales frente al agua](/actualidad/obs-20261120-1629-5.webp)
 
 ![Diapositiva «Guyana»: revisión de la legislación laboral con la OIT, junto a una cascada en la selva](/actualidad/obs-20261120-1629-6.webp)
+
+Las fichas de los doce países, con la primera parte del 19 de noviembre, están reunidas en [la edición de noviembre de 2026 de Latitud Sudamericana: Pensamiento Jurídico](/latitud-sudamericana/noviembre-2026).

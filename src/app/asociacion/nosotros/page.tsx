@@ -48,7 +48,7 @@ export default function Nosotros() {
                 <p key={p.slice(0, 24)}>{p}</p>
               ))}
               <p>
-                La {asociacion.acronym} fue constituida en Asunción, Paraguay, el 20 de agosto de 2026, por delegados de Argentina, Bolivia, Brasil, Colombia, Ecuador, Paraguay y Perú. La historia completa y el acta fundacional están en <Link href="/trayectoria">la trayectoria de la Asociación</Link>.
+                La {asociacion.acronym} fue constituida en Asunción, Paraguay, el 20 de agosto de 2026, por delegados de Argentina, Bolivia, Brasil, Colombia, Ecuador, Paraguay y Perú. La historia completa y el acta fundacional están en <Link href="/trayectoria">la creación de la Asociación y el Observatorio</Link>.
               </p>
             </div>
           </div>

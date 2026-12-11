@@ -101,7 +101,7 @@ export function PuenteAsociacion() {
         { label: "Actividades y eventos", nota: "Conferencias, conversatorios y comunicados", href: "/asociacion/actividades" },
         { label: "Nosotros", nota: "Historia, misión y Junta Ejecutiva", href: "/asociacion/nosotros" },
         { label: "Multimedia", nota: "Videos y fotografías de los encuentros", href: "/asociacion/multimedia" },
-        { label: "Trayectoria", nota: "Acta fundacional y grupo fundador", href: "/trayectoria" },
+        { label: "Creación", nota: "Cómo nacieron la Asociación y el Observatorio", href: "/trayectoria" },
       ]}
     />
   );
