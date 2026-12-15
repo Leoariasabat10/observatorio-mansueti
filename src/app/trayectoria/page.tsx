@@ -25,7 +25,6 @@ const grupos: { titulo: string; fotos: FotoT[] }[] = [
       { src: "sesion-de-trabajo", w: 1600, h: 900, alt: "Una veintena de personas sentadas alrededor de una gran mesa en U, en una sala con retratos enmarcados en la pared; sobre la mesa, computadoras portátiles y papeles.", pie: "Sesión de trabajo en torno a una mesa, con participantes de varios países." },
       { src: "sala-trabajo-digital", w: 1600, h: 1066, alt: "Una persona habla desde un atril ante un auditorio; al fondo, una pantalla y banderas de varios países.", pie: "Sesión «Trabajo Digital y Seguridad Social en la Era Algorítmica – Humanizar la Innovación»." },
       { src: "sala-plenaria", w: 1600, h: 1066, alt: "Auditorio lleno con una oradora en el atril a la izquierda y público sentado a la derecha.", pie: "Sala del congreso durante una intervención." },
-      { src: "congreso-atril", w: 1200, h: 1600, alt: "Una oradora habla desde un atril frente a una pantalla del XXIII Congreso Iberoamericano en Asunción, Paraguay.", pie: "XXIII Congreso Iberoamericano del Derecho del Trabajo y de la Seguridad Social «Guillermo Cabanellas», Asunción, Paraguay." },
       { src: "intervencion-atril", w: 900, h: 900, alt: "Un hombre de traje habla ante un micrófono en un atril, con una escarapela en la solapa.", pie: "Intervención en el congreso." },
     ],
   },
