@@ -50,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     { url: `${siteConfig.url}/paises`, priority: 0.9 },
     ...paisesConContenido().filter((p) => p.datos.total >= 2).map((p) => ({ url: `${siteConfig.url}/paises/${p.slug}`, priority: 0.7 })),
+    { url: `${siteConfig.url}/comparador-laboral`, priority: 0.9 },
     { url: `${siteConfig.url}/programa-academico`, priority: 0.9 },
     { url: `${siteConfig.url}/trayectoria`, priority: 0.8 },
     { url: `${siteConfig.url}/agenda-laboral-internacional`, priority: 0.8 },
@@ -59,6 +60,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/actualidad`, priority: 0.8 },
     { url: `${siteConfig.url}/publicaciones`, priority: 0.8 },
     { url: `${siteConfig.url}/jovenes`, priority: 0.7 },
+    { url: `${siteConfig.url}/tratamiento-de-datos`, priority: 0.2 },
     ...getActualidad()
       .filter((n) => !n.ejemplo)
       .map((n) => ({ url: `${siteConfig.url}/actualidad/${n.slug}`, lastModified: new Date(n.fecha) })),

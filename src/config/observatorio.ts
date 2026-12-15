@@ -110,6 +110,7 @@ export const ogAsociacion = {
 // Mobile quick-access row: the editorial sections first (client request 2026-12-01), then the rest.
 export const navRapida = [
   ...navSecciones.map(({ corto, href }) => ({ label: corto, href })),
+  { label: "Comparador laboral", href: "/comparador-laboral" },
   { label: "Actualidad", href: "/actualidad" },
   { label: "Programa académico", href: "/programa-academico" },
   { label: "Publicaciones", href: "/publicaciones" },

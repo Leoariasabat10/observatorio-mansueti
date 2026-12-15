@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { FileDown, Mail, MessageCircle } from "lucide-react";
-import { contact } from "@/config/observatorio";
+import { FileDown } from "lucide-react";
 import { categorias, fechaPublicacion, tamano } from "@/lib/categorias";
 import { resumenesPublicaciones } from "@/lib/publicaciones";
 import { CatalogoPublicaciones } from "@/components/publicacion/CatalogoPublicaciones";
 import { EjemploTag, EjeTag } from "@/components/webinar/Etiquetas";
+import { FormularioRegistro } from "@/components/ui/FormularioRegistro";
 import { Migas } from "@/components/ui/Migas";
 
 export const metadata: Metadata = {
@@ -108,7 +108,13 @@ export default function Publicaciones() {
             El primer boletín y los primeros documentos de trabajo están en preparación.
           </h2>
           <p className="mt-4 max-w-xl text-muted">Cada publicación se anunciará aquí con su fecha, eje temático, autoría y archivo descargable. Mientras tanto:</p>
-          <ul className="mt-8 grid max-w-3xl gap-px overflow-hidden rounded-sm border border-rule bg-rule sm:grid-cols-2">
+          <ul className="mt-8 grid gap-px overflow-hidden rounded-sm border border-rule bg-rule md:grid-cols-3">
+            <li className="bg-card">
+              <Link href="/comparador-laboral" className="group block p-6">
+                <span className="text-xs font-semibold text-blue">Comparador laboral</span>
+                <span className="mt-2 block font-semibold text-navy decoration-blue/40 underline-offset-4 group-hover:underline">Salario mínimo, jornada, vacaciones, maternidad y aguinaldo en diez países</span>
+              </Link>
+            </li>
             <li className="bg-card">
               <Link href="/latitud-sudamericana/noviembre-2026" className="group block p-6">
                 <span className="text-xs font-semibold text-blue">Latitud Sudamericana: Pensamiento Jurídico</span>
@@ -126,25 +132,15 @@ export default function Publicaciones() {
       )}
 
       <section aria-labelledby="recibir-titulo" className="border-t border-rule bg-paper">
-        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:py-20 lg:grid-cols-12 lg:items-end lg:px-8">
-          <div className="lg:col-span-7">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-20 lg:grid-cols-12 lg:px-8">
+          <div className="lg:col-span-5">
             <h2 id="recibir-titulo" className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.08] text-balance text-navy">
               Reciba el boletín
             </h2>
-            <p className="mt-4 max-w-lg text-muted">Escríbanos y le enviaremos cada nuevo número por correo o WhatsApp.</p>
+            <p className="mt-4 max-w-md text-muted">Le avisaremos por correo de cada nuevo número y de las próximas actividades académicas.</p>
           </div>
-          <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:justify-end">
-            <a
-              href={`mailto:${contact.email}?subject=Quiero%20recibir%20el%20bolet%C3%ADn%20del%20Observatorio`}
-              className="inline-flex items-center justify-center gap-2 rounded-sm bg-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue"
-            >
-              <Mail className="size-4" aria-hidden />
-              Pedir por correo
-            </a>
-            <a href={contact.whatsapp} target="_blank" rel="noopener" className="enlace inline-flex items-center gap-2 self-center text-sm font-semibold text-navy">
-              <MessageCircle className="size-4" aria-hidden />
-              Pedir por WhatsApp
-            </a>
+          <div className="lg:col-span-7">
+            <FormularioRegistro tipo="boletin" />
           </div>
         </div>
       </section>

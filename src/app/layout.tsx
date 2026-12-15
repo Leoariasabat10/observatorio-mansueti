@@ -47,6 +47,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <ViewTransition>{children}</ViewTransition>
         </main>
         <Footer />
+        {/* Vercel Web Analytics: no cookies, no personal data. Served by Vercel itself, only in production. */}
+        <script defer src="/_vercel/insights/script.js" />
       </body>
     </html>
   );

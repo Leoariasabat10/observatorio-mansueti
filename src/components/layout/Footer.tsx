@@ -33,7 +33,7 @@ export function Footer() {
         <nav aria-label="Observatorio" className="lg:col-span-2">
           <h2 className={heading}>Observatorio</h2>
           <ul className="mt-5 space-y-3">
-            {[...nav, ...navSecciones].map((item) => (
+            {[...nav, ...navSecciones, { label: "Comparador laboral", href: "/comparador-laboral" }].map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className={link}>
                   {item.label}
@@ -91,7 +91,8 @@ export function Footer() {
           <p className="lg:col-span-5">{legal.disclaimer}</p>
           <p className="lg:col-span-5">
             <span className="text-paper/80">Habeas Data. </span>
-            {legal.habeasData}
+            {legal.habeasData}{" "}
+            <Link href="/tratamiento-de-datos" className="underline underline-offset-2 hover:text-paper">Política de tratamiento de datos</Link>.
           </p>
           <p className="lg:col-span-2 lg:text-right">
             © {observatorio.copyrightYear} {observatorio.shortName}

@@ -9,13 +9,8 @@ import { categoriaPorSlug, fechaPublicacion } from "@/lib/categorias";
 import { cifrasInicio } from "@/lib/cifras";
 import { BUILD_NOW, resumenes } from "@/lib/content";
 import { ejes } from "@/lib/ejes";
-import { paises } from "@/lib/paises";
 import { resumenesPublicaciones } from "@/lib/publicaciones";
-import { esModeracion } from "@/lib/webinar-time";
 import { AgendaBreve } from "@/components/inicio/AgendaBreve";
-import { BarrasEjes } from "@/components/inicio/BarrasEjes";
-import { LineaDeTiempo } from "@/components/inicio/LineaDeTiempo";
-import { MapaPonentes } from "@/components/mapa/MapaPonentes";
 import { Globo } from "@/components/inicio/Globo";
 import { SesionPortada } from "@/components/inicio/SesionPortada";
 import { Contador } from "@/components/ui/Contador";
@@ -75,10 +70,6 @@ export default function Inicio() {
   const publicaciones = resumenesPublicaciones();
   const cifras = cifrasInicio(webinars, BUILD_NOW);
   const ejemplo = webinars.some((w) => w.ejemplo);
-  const ponentesPais = new Map(webinars.flatMap((w) => w.ponentes.filter((p) => !esModeracion(p))).map((p) => [p.nombre, p.pais]));
-  const porPais = new Map<string, number>();
-  for (const p of ponentesPais.values()) porPais.set(p, (porPais.get(p) ?? 0) + 1);
-  const conteoPaises = [...porPais].map(([codigo, ponentes]) => ({ codigo, ponentes })).sort((x, y) => y.ponentes - x.ponentes);
 
   return (
     <>
@@ -120,7 +111,7 @@ export default function Inicio() {
 
       {/* Institutional message: video of the first president, quiet frame around it */}
       <section aria-labelledby="mensaje" className="border-b border-rule bg-card">
-        <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-10 px-5 py-20 sm:py-28 lg:grid-cols-12 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-10 px-5 py-14 sm:py-28 lg:grid-cols-12 lg:px-8">
           <div className="revelar lg:col-span-4 lg:pt-6">
             <h2 id="mensaje" className="font-display text-[clamp(2rem,3.1vw,2.875rem)] leading-[1.04] text-balance text-navy">
               {mensaje.titulo}
@@ -160,7 +151,7 @@ export default function Inicio() {
 
       {/* Vice presidencies: portrait + name, nothing invented beyond the role */}
       <section aria-label="Vicepresidencias" className="border-b border-rule bg-paper">
-        <div className="mx-auto grid max-w-7xl gap-x-14 gap-y-20 px-5 py-20 sm:py-28 md:grid-cols-2 lg:px-8">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-x-5 gap-y-12 px-5 py-14 sm:py-28 md:gap-x-14 lg:px-8">
           {[
             { ...vicepresidenta, nombre: `${vicepresidenta.title} ${vicepresidenta.name}`, alt: `Retrato de ${vicepresidenta.title} ${vicepresidenta.name}, ${vicepresidenta.role}`, id: "vicepresidencia", w: 854, h: 1280, w1: 427 },
             { ...vicepresidente, nombre: vicepresidente.name, alt: `${vicepresidente.name}, ${vicepresidente.role.charAt(0).toLowerCase()}${vicepresidente.role.slice(1)}`, id: "vicepresidencia-brasil", w: 1000, h: 1000, w1: 500 },
@@ -178,8 +169,8 @@ export default function Inicio() {
                 alt={v.alt}
                 className="sombra-larga aspect-[4/5] w-full max-w-sm object-cover object-top"
               />
-              <p className="mt-8 text-sm font-semibold text-blue">{v.role}</p>
-              <h2 id={v.id} className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.04] text-balance text-navy">
+              <p className="mt-5 text-xs font-semibold text-blue sm:mt-8 sm:text-sm">{v.role}</p>
+              <h2 id={v.id} className="mt-2 font-display text-[clamp(1.3rem,3.6vw,3rem)] leading-[1.08] text-balance text-navy sm:mt-4">
                 {v.nombre}
               </h2>
               <span className="mt-6 block h-px w-16 bg-gold" aria-hidden="true" />
@@ -190,7 +181,7 @@ export default function Inicio() {
 
       {/* Research lines: the three areas, items only */}
       <section id="lineas" aria-labelledby="ambitos" className="scroll-mt-20 bg-paper">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:py-28 lg:px-8">
           <div className="revelar flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
             <h2 id="ambitos" className="titular max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
               Líneas de investigación
@@ -202,18 +193,18 @@ export default function Inicio() {
             {ambitos.map((a) => {
               const Icono = iconosAmbito[a.icono as keyof typeof iconosAmbito];
               return (
-                <article key={a.slug} className="relative flex flex-col overflow-hidden rounded-sm border border-rule bg-card p-7 sm:p-9">
+                <article key={a.slug} className="relative flex flex-col overflow-hidden rounded-sm border border-rule bg-card p-6 sm:p-9">
                   <div className="flex items-center justify-between">
                     <span className="grid size-14 place-items-center rounded-full border border-navy/15 text-navy">
                       <Icono className="size-6" strokeWidth={1.5} aria-hidden />
                     </span>
                     <span className="tnum text-sm text-muted">{a.temas.length} temas</span>
                   </div>
-                  <h3 className="mt-9 font-serif text-[clamp(1.6rem,2.4vw,2rem)] leading-[1.08] text-balance text-navy lg:min-h-[2.16em]">{a.titulo}</h3>
-                  <ul className="mt-7 border-t border-rule">
+                  <h3 className="mt-5 sm:mt-9 font-serif text-[clamp(1.6rem,2.4vw,2rem)] leading-[1.08] text-balance text-navy lg:min-h-[2.16em]">{a.titulo}</h3>
+                  <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-rule pt-4 sm:mt-7 sm:block sm:pt-0">
                     {a.temas.map((t) => (
-                      <li key={t} className="flex gap-3 border-b border-rule/70 py-3 text-[0.9375rem] leading-snug text-navy last:border-b-0">
-                        <span aria-hidden className="mt-[0.6em] h-px w-3 shrink-0 bg-blue" />
+                      <li key={t} className="flex gap-2 text-[0.9375rem] leading-snug text-navy sm:gap-3 sm:border-b sm:border-rule/70 sm:py-3 sm:last:border-b-0">
+                        <span aria-hidden className="mt-[0.6em] h-px w-2 shrink-0 bg-blue sm:w-3" />
                         {t}
                       </li>
                     ))}
@@ -227,7 +218,7 @@ export default function Inicio() {
 
       {/* Featured figures: numbers as the graphic element */}
       <section aria-labelledby="cifras-inicio" className="bg-card">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
+        <div className="mx-auto max-w-7xl px-5 py-14 sm:py-28 lg:px-8">
           <div className="revelar flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 id="cifras-inicio" className="max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
               Lo que el programa ha reunido hasta hoy
@@ -238,13 +229,13 @@ export default function Inicio() {
             </p>
           </div>
 
-          <dl className="revelar-hijos mt-16 grid border-t border-navy sm:grid-cols-3">
+          <dl className="revelar-hijos mt-10 grid grid-cols-3 gap-x-4 border-t border-navy sm:mt-16 sm:gap-x-0">
             {cifras
               .filter((c) => c.valor != null)
               .map((c) => (
-                <div key={c.label} className="flex flex-col border-b border-rule py-8 sm:border-b-0 sm:border-l sm:px-8 sm:first:border-l-0 sm:first:pl-0">
-                  <dt className="order-2 mt-6 text-base font-medium text-navy">{c.label}</dt>
-                  <dd className="order-1 font-display text-[clamp(5rem,11vw,9.5rem)] leading-[0.78] tracking-[-0.03em] text-navy">
+                <div key={c.label} className="flex flex-col py-6 sm:border-l sm:border-rule sm:py-8 sm:px-8 sm:first:border-l-0 sm:first:pl-0">
+                  <dt className="order-2 mt-4 text-sm font-medium text-navy sm:mt-6 sm:text-base">{c.label}</dt>
+                  <dd className="order-1 font-display text-[clamp(3.25rem,11vw,9.5rem)] leading-[0.78] tracking-[-0.03em] text-navy">
                     <Contador valor={c.valor!} />
                   </dd>
                   <dd className="order-3 mt-1.5 text-xs leading-snug text-muted">
@@ -255,67 +246,32 @@ export default function Inicio() {
                 </div>
               ))}
           </dl>
-          {cifras.some((c) => c.valor == null) && (
-            <p className="mt-6 text-xs text-muted">
-              Datos pendientes de fuente: {cifras.filter((c) => c.valor == null).map((c) => c.label.toLowerCase()).join(", ")}.
-            </p>
-          )}
-
         </div>
       </section>
 
-      {/* Observatory dashboard */}
-      <section aria-labelledby="tablero" className="diferido graticula border-y border-rule bg-paper">
-        <div className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div>
-              <p className="eyebrow text-blue">Tablero</p>
-              <h2 id="tablero" className="titular mt-5 max-w-2xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
-                El programa, observado
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm leading-relaxed text-muted">
-              Calendario, temas y procedencia de los ponentes, calculados con el contenido publicado en este sitio. Corte: {fechaCorta(cifras[0].fecha!)}.
-              {ejemplo && " Hoy muestra contenido de ejemplo."}
+      {/* Comparador: the Observatorio's own data product (replaced the dashboard, which repeated /programa-academico) */}
+      <section aria-labelledby="comparador-inicio" className="graticula border-t border-rule bg-paper">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-24 lg:grid-cols-12 lg:items-end lg:px-8">
+          <div className="lg:col-span-7">
+            <h2 id="comparador-inicio" className="titular max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
+              Las reglas del trabajo, país por país
+            </h2>
+            <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted">
+              Compare salario mínimo, jornada, vacaciones, licencia de maternidad y aguinaldo en diez países de Sudamérica, con la norma y la fuente de cada dato.
             </p>
           </div>
-
-          <div className="mt-14 grid gap-6 lg:grid-cols-12">
-            <div className="revelar min-w-0 rounded-sm border border-rule bg-card p-6 sm:p-8 lg:col-span-12">
-              <h3 className="text-sm font-semibold text-navy">Línea de tiempo</h3>
-              <p className="mt-1 text-xs text-muted">Cada punto es una sesión: relleno si ya se realizó, con anillo si está por venir. Seleccione uno para abrirlo.</p>
-              <div className="mt-8">
-                <LineaDeTiempo webinars={webinars} buildNow={BUILD_NOW} />
-              </div>
-            </div>
-
-            <div className="revelar min-w-0 rounded-sm border border-rule bg-card p-6 sm:p-8 lg:col-span-5">
-              <h3 className="text-sm font-semibold text-navy">Actividad por eje</h3>
-              <p className="mt-1 mb-8 text-xs text-muted">Sesiones y publicaciones que tratan cada eje.</p>
-              <BarrasEjes items={[...webinars, ...publicaciones]} />
-            </div>
-
-            <figure className="revelar min-w-0 rounded-sm border border-rule bg-card p-6 sm:p-8 lg:col-span-7">
-              <figcaption className="text-sm font-semibold text-navy">Procedencia de los ponentes</figcaption>
-              <div className="mt-6 grid items-center gap-6 sm:grid-cols-[1fr_12rem]">
-                <MapaPonentes conteo={conteoPaises} />
-                <ul className="text-sm text-muted">
-                  {conteoPaises.map((c) => (
-                    <li key={c.codigo} className="flex justify-between gap-3 border-b border-rule/70 py-1.5">
-                      <span>{paises[c.codigo]?.nombre}</span>
-                      <span className="tnum font-semibold text-navy">{c.ponentes}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </figure>
+          <div className="lg:col-span-5 lg:justify-self-end">
+            <Link href="/comparador-laboral" className="inline-flex items-center gap-3 rounded-sm bg-navy px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue">
+              Abrir el comparador
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
           </div>
         </div>
       </section>
 
       {/* Mission and axes */}
       <section aria-labelledby="mision" className="diferido border-y border-rule bg-card">
-        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-24 sm:py-36 lg:grid-cols-12 lg:gap-16 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:py-36 lg:grid-cols-12 lg:gap-16 lg:px-8">
           <div className="lg:col-span-5">
             <p className="eyebrow text-blue">Qué es el Observatorio</p>
             <h2 id="mision" className="titular mt-6 font-display text-[clamp(2.6rem,5.6vw,5rem)] leading-[0.98] tracking-[-0.02em] text-balance text-navy lg:sticky lg:top-28">
@@ -333,8 +289,7 @@ export default function Inicio() {
                 temáticos.
               </p>
               <p className="text-muted">
-                Lleva el nombre de {observatorio.honoree}.{" "}
-                <span className="rounded-sm border border-dashed border-heritage/50 px-1.5 py-0.5 text-xs font-semibold text-heritage">Reseña pendiente</span>
+                Lleva el nombre de {observatorio.honoree}.
               </p>
             </div>
 

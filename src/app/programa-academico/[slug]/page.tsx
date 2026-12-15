@@ -16,6 +16,7 @@ import { CopiarEnlace } from "@/components/webinar/CopiarEnlace";
 import { EjemploTag, EjeTag } from "@/components/webinar/Etiquetas";
 import { HoraLocal } from "@/components/webinar/HoraLocal";
 import { PanelEstado } from "@/components/webinar/PanelEstado";
+import { FormularioRegistro } from "@/components/ui/FormularioRegistro";
 import { Migas } from "@/components/ui/Migas";
 import Image from "next/image";
 import { buscarParticipante, fotoParticipante } from "@/content/participantes";
@@ -208,6 +209,23 @@ export default async function WebinarPage({ params }: PageProps<"/programa-acade
           )}
         </section>
       </div>
+
+      {/* Optional sign-up: the access link above stays open to everyone. Dropped from the build once the session has ended. */}
+      {w.end > BUILD_NOW && !w.ejemplo && (
+        <section id="registro" aria-labelledby="registro-titulo" className="scroll-mt-20 border-t border-rule bg-card">
+          <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:py-20 lg:grid-cols-12 lg:px-8">
+            <div className="lg:col-span-5">
+              <h2 id="registro-titulo" className="font-display text-[clamp(1.9rem,3.4vw,2.75rem)] leading-[1.08] text-balance text-navy">Registre su participación</h2>
+              <p className="mt-4 max-w-md leading-relaxed text-muted">
+                El registro es gratuito y voluntario: nos ayuda a saber quién participa y desde qué país. Para entrar a la sesión basta el enlace de esta página.
+              </p>
+            </div>
+            <div className="lg:col-span-7">
+              <FormularioRegistro tipo="evento" evento={`${w.fecha} · ${w.titulo}`} />
+            </div>
+          </div>
+        </section>
+      )}
 
       {otros.length > 0 && (
         <section aria-labelledby="otros" className="border-t border-rule bg-card">

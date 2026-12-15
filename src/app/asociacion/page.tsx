@@ -7,6 +7,7 @@ import { descripcion, objetivos, quienesSomos } from "@/content/asociacion";
 import { getActividades, proximas, realizadas } from "@/lib/asociacion";
 import { TarjetaActividad } from "@/components/asociacion/Actividad";
 import { VideoMensaje } from "@/components/inicio/VideoMensaje";
+import { FormularioRegistro } from "@/components/ui/FormularioRegistro";
 import { PuenteObservatorio } from "@/components/layout/Puente";
 import mensaje from "@/content/video-mensaje.json";
 
@@ -60,6 +61,8 @@ const videoMensajeLd = {
   publisher: { "@id": `${siteConfig.url}${asociacion.url}#organizacion` },
 };
 
+// Columns follow the number of cards, so a short list never leaves empty grey cells.
+const columnas = (n: number) => (n === 1 ? "" : n === 2 || n === 4 ? "md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3");
 const h2 = "font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] text-navy";
 
 export default function Asociacion() {
@@ -113,7 +116,7 @@ export default function Asociacion() {
         <section aria-labelledby="proximos" className="mx-auto max-w-7xl px-5 py-16 lg:px-8 lg:py-20">
           <h2 id="proximos" className={h2}>Próximos eventos de la Asociación</h2>
           {siguientes.length ? (
-            <ul className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+            <ul className={`mt-8 grid gap-px border border-rule bg-rule ${columnas(siguientes.length)}`}>
               {siguientes.map((a) => (
                 <li key={a.slug}><TarjetaActividad a={a} /></li>
               ))}
@@ -146,7 +149,7 @@ export default function Asociacion() {
               <h2 id="recientes" className={h2}>Actividades recientes</h2>
               <Link href="/asociacion/actividades" className="enlace text-sm">Todas las actividades</Link>
             </div>
-            <ul className="mt-8 grid gap-px border border-rule bg-rule md:grid-cols-2 lg:grid-cols-3">
+            <ul className={`mt-8 grid gap-px border border-rule bg-rule ${columnas(recientes.length)}`}>
               {recientes.map((a) => (
                 <li key={a.slug}><TarjetaActividad a={a} /></li>
               ))}
@@ -189,18 +192,19 @@ export default function Asociacion() {
         </section>
 
         <section aria-labelledby="participar" className="noche grano relative overflow-hidden text-paper">
-          <div className="relative mx-auto grid max-w-7xl gap-8 px-5 py-16 lg:grid-cols-12 lg:items-center lg:px-8 lg:py-20">
-            <div className="lg:col-span-7">
+          <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-16 lg:grid-cols-12 lg:px-8 lg:py-20">
+            <div className="lg:col-span-5">
               <h2 id="participar" className="font-display text-[clamp(1.9rem,3.4vw,3rem)] leading-[1.05] font-medium">Participe en la Asociación</h2>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-paper/85">
                 La {asociacion.acronym} convoca a funcionarios, magistrados, abogados laboralistas y estudiosos del derecho del trabajo de los países sudamericanos a sumarse a sus actividades académicas, estudios y publicaciones.
               </p>
-            </div>
-            <div className="lg:col-span-5 lg:justify-self-end">
-              <a href={contact.whatsapp} target="_blank" rel="noopener" className="inline-flex items-center gap-2 rounded-sm bg-paper px-5 py-3 text-sm font-semibold text-navy hover:bg-white">
+              <a href={contact.whatsapp} target="_blank" rel="noopener" className="enlace mt-7 inline-flex items-center gap-2 text-sm font-semibold text-paper">
                 <MessageCircle className="size-4" aria-hidden />
-                Escribir a la Asociación
+                O escriba por WhatsApp
               </a>
+            </div>
+            <div className="lg:col-span-7">
+              <FormularioRegistro tipo="afiliacion" inverso />
             </div>
           </div>
         </section>
