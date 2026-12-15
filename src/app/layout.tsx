@@ -28,12 +28,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#062265",
+  themeColor: "#03174a",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${bodoni.variable} ${bodoniItalica.variable} ${schibsted.variable} antialiased`}>
+    <html lang="es-CO" data-scroll-behavior="smooth" className={`${bodoni.variable} ${bodoniItalica.variable} ${schibsted.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

@@ -55,6 +55,7 @@ export function MapaPonentes({ conteo }: { conteo: ConteoPais[] }) {
 
       {sud.map((f: Feature<Geometry, { name: string }>) => {
         const c = porId.get(String(f.id));
+        const nombre = Object.values(paises).find((p) => p.id === String(f.id))?.nombre ?? f.properties.name;
         return (
           <path
             key={String(f.id)}
@@ -65,7 +66,7 @@ export function MapaPonentes({ conteo }: { conteo: ConteoPais[] }) {
             strokeOpacity={c ? 0.55 : 0.22}
             strokeWidth={0.8}
           >
-            <title>{c ? `${f.properties.name}: ${c.ponentes} ${c.ponentes === 1 ? "ponente" : "ponentes"}` : f.properties.name}</title>
+            <title>{c ? `${nombre}: ${c.ponentes} ${c.ponentes === 1 ? "ponente" : "ponentes"}` : nombre}</title>
           </path>
         );
       })}

@@ -9,9 +9,10 @@ export function Masthead({ nombre }: { nombre?: string }) {
   return (
     <header className="border-b-4 border-double border-navy bg-card">
       <div className="mx-auto max-w-7xl px-5 pt-10 pb-8 text-center lg:px-8 lg:pt-14 lg:pb-10">
-        <h1 className="font-display text-[clamp(2.4rem,8vw,7rem)] leading-[0.92] tracking-[-0.02em] text-navy uppercase">Latitud Sudamericana</h1>
+        <h1 className="font-display text-[clamp(2.4rem,8vw,7rem)] leading-[0.92] tracking-[-0.02em] text-navy uppercase">
+          Latitud Sudamericana{nombre && <span className="sr-only">: {nombre}</span>}
+        </h1>
         <p className="mt-3 font-serif text-[clamp(1.1rem,2.2vw,1.6rem)] tracking-[0.18em] text-heritage uppercase">Pensamiento Jurídico</p>
-        {nombre && <p className="sr-only">{nombre}</p>}
       </div>
       <div className="border-t border-navy">
         <p className="mx-auto max-w-7xl px-5 py-2.5 text-center text-xs tracking-wide text-muted uppercase lg:px-8">Derecho del Trabajo y de la Seguridad Social en Sudamérica · Magazine digital de la ASDTSS</p>

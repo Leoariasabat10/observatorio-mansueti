@@ -11,6 +11,10 @@ import { ejePorSlug } from "@/lib/ejes";
 import { paises } from "@/lib/paises";
 import { EjemploTag, EjeTag, EventoRealizadoTag } from "@/components/webinar/Etiquetas";
 import { Migas } from "@/components/ui/Migas";
+import { paisesConContenido } from "@/lib/por-pais";
+
+// Meta descriptions over ~155 characters get cut in results: end at a word boundary.
+const corto = (t: string, n = 155) => (t.length <= n ? t : `${t.slice(0, t.lastIndexOf(" ", n - 1)).replace(/[\s,:;]+$/, "")}…`);
 
 export function generateStaticParams() {
   const todas = getActualidad();
@@ -22,10 +26,11 @@ export async function generateMetadata({ params }: PageProps<"/actualidad/[slug]
   const n = getNovedad((await params).slug);
   if (!n) return {};
   return {
-    title: n.titulo,
-    description: n.extracto,
+    // Long headlines drop the site suffix so the headline itself is not truncated.
+    title: n.titulo.length > 55 ? { absolute: n.titulo } : n.titulo,
+    description: corto(n.extracto),
     alternates: { canonical: `/actualidad/${n.slug}` },
-    openGraph: { type: "article", title: n.titulo, description: n.extracto, ...(n.imagen && { images: [{ url: n.imagen, alt: n.imagenAlt }] }) },
+    openGraph: { type: "article", url: `/actualidad/${n.slug}`, siteName: "ASDTSS", locale: "es_CO", title: n.titulo, description: corto(n.extracto), ...(n.imagen && { images: [{ url: n.imagen, alt: n.imagenAlt }] }) },
     ...(n.ejemplo && { robots: { index: false, follow: true } }),
   };
 }
@@ -46,13 +51,29 @@ export default async function NovedadPage({ params }: PageProps<"/actualidad/[sl
     datePublished: n.fecha,
     inLanguage: "es",
     url: `${siteConfig.url}/actualidad/${n.slug}`,
-    publisher: { "@type": "Organization", name: observatorio.name, url: siteConfig.url },
+    publisher: { "@type": "ResearchOrganization", "@id": `${siteConfig.url}/#observatorio`, name: observatorio.name, url: `${siteConfig.url}/`, logo: `${siteConfig.url}/icon.png` },
+    dateModified: n.fecha,
+    mainEntityOfPage: `${siteConfig.url}/actualidad/${n.slug}`,
     ...(n.autor && { author: { "@type": "Person", name: n.autor, ...(n.institucion && { affiliation: n.institucion }) } }),
     ...(n.imagen && { image: `${siteConfig.url}${n.imagen}` }),
   };
+  const paisPagina = n.pais ? paisesConContenido().find((p) => p.codigo === n.pais) : undefined;
   const ficha: [string, React.ReactNode][] = [
     ["Fecha", fechaPublicacion(n.fecha)],
-    ...(n.pais ? [["País", paises[n.pais].nombre] as [string, string]] : []),
+    ...(n.pais
+      ? [
+          [
+            "País",
+            paisPagina ? (
+              <Link key="p" href={`/paises/${paisPagina.slug}`} className="enlace">
+                {paises[n.pais].nombre}
+              </Link>
+            ) : (
+              paises[n.pais].nombre
+            ),
+          ] as [string, React.ReactNode],
+        ]
+      : []),
     ...(n.eje ? [["Eje", ejePorSlug(n.eje)?.nombre] as [string, string | undefined]] : []),
     ...(n.autor ? [["Autoría", [n.autor, n.cargo, n.institucion].filter(Boolean).join(", ")] as [string, string]] : []),
     [

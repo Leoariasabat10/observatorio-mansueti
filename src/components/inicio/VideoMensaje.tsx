@@ -46,9 +46,9 @@ export function VideoMensaje({ src, poster, subtitulos, titulo, duracion }: Prop
           <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-navy-deep/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100 motion-reduce:transition-none" />
           <span
             aria-hidden
-            className="absolute right-[4%] bottom-[5%] inline-flex items-center gap-3 rounded-full bg-paper p-1.5 text-sm font-semibold text-navy shadow-[0_14px_34px_-12px_rgba(3,23,74,0.7)] transition-[background-color,transform] duration-300 ease-out group-hover:bg-white group-active:scale-[0.97] sm:gap-3.5 sm:p-1.5 sm:pr-5"
+            className="absolute right-[4%] bottom-[5%] inline-flex items-center gap-3 rounded-full bg-paper p-1.5 text-sm font-semibold text-navy shadow-[0_14px_34px_-12px_rgba(3,23,74,0.7)] transition-[background-color,scale] duration-150 ease-out-strong group-hover:bg-white group-active:scale-[0.97] motion-reduce:transition-none sm:gap-3.5 sm:p-1.5 sm:pr-5"
           >
-            <span className="grid size-9 place-items-center rounded-full bg-navy text-paper transition-transform duration-300 ease-out group-hover:scale-105 sm:size-10">
+            <span className="grid size-9 place-items-center rounded-full bg-navy text-paper sm:size-10">
               <Play className="size-4 translate-x-px fill-current sm:size-5" strokeWidth={1.5} />
             </span>
             <span className="hidden sm:inline">Ver el mensaje</span>

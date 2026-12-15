@@ -39,7 +39,7 @@ const organizacionLd = {
   areaServed: { "@type": "Place", name: "América del Sur" },
   knowsAbout: ["Derecho del Trabajo", "Seguridad Social", "Derecho laboral comparado", "Protección social"],
   email: contact.email,
-  contactPoint: { "@type": "ContactPoint", contactType: "información institucional", email: contact.email, telephone: "+57 314 407 5302", availableLanguage: ["es"] },
+  contactPoint: { "@type": "ContactPoint", contactType: "información institucional", email: contact.email, telephone: contact.phoneHref.slice(4), availableLanguage: ["es"] },
   // Same @id as the ResearchOrganization on the home page: one entity graph, two clearly separated organizations.
   subOrganization: { "@type": "ResearchOrganization", "@id": `${siteConfig.url}/#observatorio`, name: observatorio.name, url: `${siteConfig.url}/` },
   sameAs: redes.map((r) => r.href),
@@ -207,12 +207,12 @@ export default function Asociacion() {
 
         <PuenteObservatorio />
 
-        <section id="contacto" aria-labelledby="contacto-asociacion" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
+        <section aria-labelledby="contacto-asociacion" className="mx-auto max-w-7xl scroll-mt-24 px-5 py-16 lg:px-8 lg:py-24">
           <h2 id="contacto-asociacion" className={h2}>Contacto de la Asociación</h2>
           <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">Para información institucional, actividades académicas o membresía de la {asociacion.acronym}.</p>
           <ul className="mt-8 flex flex-col gap-4 text-navy sm:flex-row sm:gap-10">
             <li>
-              <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 break-all hover:text-blue">
+              <a href={`mailto:${contact.email}`} className="inline-flex items-center gap-2 [overflow-wrap:anywhere] hover:text-blue">
                 <Mail className="size-4 shrink-0" aria-hidden />
                 {contact.email}
               </a>

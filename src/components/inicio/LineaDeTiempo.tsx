@@ -58,14 +58,14 @@ export function LineaDeTiempo({ webinars, buildNow }: { webinars: WebinarResumen
   return (
     <figure className="ldt">
       <div ref={scroller} className="-mx-5 overflow-x-auto px-5 lg:mx-0 lg:px-0" tabIndex={0} role="region" aria-label="Línea de tiempo del programa, desplazable">
-        <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[640px]" aria-labelledby="ldt-titulo">
+        <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full min-w-[820px]" aria-labelledby="ldt-titulo">
           <title id="ldt-titulo">Línea de tiempo de las sesiones del programa académico</title>
           <line x1={PAD} x2={W - PAD} y1={AXIS} y2={AXIS} stroke="#062265" strokeOpacity=".25" />
           {meses.map((m, i) => (
             <g key={m}>
               <line x1={x(m)} x2={x(m)} y1={AXIS - 4} y2={AXIS + 4} stroke="#062265" strokeOpacity=".35" />
               {i < meses.length - 1 && (
-                <text x={x(m) + 6} y={AXIS + 22} className="fill-muted text-[12px] capitalize">
+                <text x={x(m) + 6} y={AXIS + 22} className="fill-muted text-[13px] capitalize">
                   {fechaMes(m + 15 * DIA)} {new Date(m).getUTCFullYear()}
                 </text>
               )}
@@ -74,7 +74,7 @@ export function LineaDeTiempo({ webinars, buildNow }: { webinars: WebinarResumen
 
           <g>
             <line data-hoy x1={x(now)} x2={x(now)} y1={14} y2={AXIS + 30} stroke="#062265" strokeDasharray="3 3" />
-            <text x={x(now) + 6} y={22} className="fill-navy text-[12px] font-semibold">
+            <text x={x(now) + 6} y={22} className="fill-navy text-[13px] font-semibold">
               Hoy
             </text>
           </g>

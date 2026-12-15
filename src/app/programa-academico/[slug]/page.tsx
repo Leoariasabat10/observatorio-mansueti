@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: PageProps<"/programa-academic
     title: w.titulo,
     description: w.resumen,
     alternates: { canonical: `/programa-academico/${w.slug}` },
-    openGraph: { type: "article", title: w.titulo, description: w.resumen, ...(w.afiche && { images: [{ url: w.afiche, alt: w.aficheAlt }] }) },
+    openGraph: { type: "article", url: `/programa-academico/${w.slug}`, siteName: "ASDTSS", locale: "es_CO", title: w.titulo, description: w.resumen, ...(w.afiche && { images: [{ url: w.afiche, alt: w.aficheAlt }] }) },
     // Sample content must never be indexed as a real event.
     ...(w.ejemplo && { robots: { index: false, follow: true } }),
   };

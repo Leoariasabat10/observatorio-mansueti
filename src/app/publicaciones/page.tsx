@@ -11,7 +11,7 @@ import { Migas } from "@/components/ui/Migas";
 export const metadata: Metadata = {
   title: "Publicaciones y Boletines",
   description:
-    "Boletines, documentos de trabajo, intervenciones judiciales y notas de datos del Observatorio ASDTSS sobre Derecho del Trabajo y de la Seguridad Social.",
+    "Publicaciones del Observatorio ASDTSS sobre Derecho del Trabajo y de la Seguridad Social. El primer boletín y los primeros documentos de trabajo están en preparación.",
   alternates: { canonical: "/publicaciones" },
 };
 
@@ -31,7 +31,7 @@ export default function Publicaciones() {
               Lo que el Observatorio publica
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted">
-              Análisis por ejes temáticos, con la fuente y la fecha de cada dato. Todas las publicaciones se pueden leer en línea o descargar.
+              Análisis por ejes temáticos, con la fuente y la fecha de cada dato. Cada publicación se podrá leer en línea o descargar.
             </p>
           </div>
           <dl className="self-end border-t border-rule pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">

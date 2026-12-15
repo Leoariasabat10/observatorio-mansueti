@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, MessageCircle, X } from "lucide-react";
 import { asociacion, contact, esAsociacion, nav, navAsociacion, navRapida, navSecciones, observatorio } from "@/config/observatorio";
 import { Mark } from "@/components/brand/Mark";
@@ -10,10 +10,16 @@ import { Mark } from "@/components/brand/Mark";
 export function Header() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const boton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    // Escape closes the menu and returns focus to its toggle (WCAG 2.4.3), instead of dropping it on <body>.
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      boton.current?.focus();
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
@@ -104,6 +110,7 @@ export function Header() {
           </a>
 
           <button
+            ref={boton}
             type="button"
             className="grid size-11 shrink-0 place-items-center rounded-sm border border-rule text-navy xl:hidden"
             aria-expanded={open}

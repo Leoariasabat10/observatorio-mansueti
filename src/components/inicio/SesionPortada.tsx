@@ -77,7 +77,7 @@ export function SesionPortada({ webinars, buildNow }: { webinars: WebinarResumen
                 href={accion.href}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-navy px-6 py-4 text-base font-semibold text-white transition-[background-color,transform] duration-200 hover:bg-blue active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-navy px-6 py-4 text-base font-semibold text-white transition-colors duration-200 hover:bg-blue"
               >
                 {accion.label}
                 <ArrowUpRight className="size-4" aria-hidden />
@@ -87,7 +87,7 @@ export function SesionPortada({ webinars, buildNow }: { webinars: WebinarResumen
               titulo={w.titulo}
               texto={textoCompartir}
               url={`${siteConfig.url}${href}`}
-              className="inline-flex items-center justify-center gap-2 rounded-sm border border-navy/30 px-6 py-4 text-base font-semibold text-navy transition-[border-color,transform] duration-200 hover:border-navy active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 rounded-sm border border-navy/30 px-6 py-4 text-base font-semibold text-navy transition-colors duration-200 hover:border-navy"
             />
           </div>
           {!accion && <Acceso w={w} vivo={vivo} className="mt-6 text-navy" />}

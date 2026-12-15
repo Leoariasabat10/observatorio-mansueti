@@ -26,6 +26,13 @@
   html {
     background: var(--color-navy-deep);
     scroll-padding-top: 5rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
   }
   body {
     background: var(--color-paper);
@@ -68,6 +75,11 @@
 
 .tnum {
   font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* One stroke weight for every Lucide icon (default is 2; some set 1.5). */
+svg.lucide {
+  stroke-width: 1.5;
 }
 
 /* Coordinate grid, the observatory's chart paper. Decorative only. */
@@ -150,7 +162,7 @@
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--color-muted);
-  transition: color 200ms ease;
+  transition: color 200ms var(--ease-out-strong);
 }
 .nav-link::after {
   content: "";
@@ -164,25 +176,22 @@
   transform-origin: left;
   transition: transform 300ms var(--ease-out-strong);
 }
-.nav-link:hover,
 .nav-link[aria-current="page"] {
   color: var(--color-navy);
 }
-.nav-link:hover::after,
 .nav-link[aria-current="page"]::after {
   transform: scaleX(1);
 }
+@media (hover: hover) and (pointer: fine) {
+  .nav-link:hover {
+    color: var(--color-navy);
+  }
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+}
 
 @media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.8s var(--ease-out-strong) both;
-  }
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(10px);
-    }
-  }
   /* Live dot: the only looping motion on the site, it signals a broadcast in progress. */
   .pulso::after {
     content: "";
@@ -222,6 +231,15 @@
   a.inline-flex:active,
   button:not(:disabled):active {
     scale: 0.97;
+  }
+  /* .enlace draws its underline with background-size; the rule above would otherwise drop that transition. */
+  a.inline-flex.enlace {
+    transition:
+      background-size 320ms var(--ease-out-strong),
+      scale 160ms var(--ease-out-strong);
+  }
+  html {
+    scroll-behavior: smooth;
   }
 
   /* Mobile menu slides down from the header instead of appearing at once. */
@@ -287,14 +305,22 @@
 
 @supports (animation-timeline: scroll()) {
   /* Sticky header gains a shadow once content scrolls under it. */
-  header.sticky {
+  /* Opacity of a pre-drawn shadow (composited) instead of animating box-shadow (repaint every frame). */
+  header.sticky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    box-shadow: 0 10px 30px -18px rgb(6 34 101 / 0.45);
+    opacity: 0;
     animation: sombra linear both;
     animation-timeline: scroll();
     animation-range: 0 120px;
   }
   @keyframes sombra {
     to {
-      box-shadow: 0 10px 30px -18px rgb(6 34 101 / 0.45);
+      opacity: 1;
     }
   }
 }
@@ -491,7 +517,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .selector-entidad::before {
+  .selector-entidad::before,
+  .nav-link::after,
+  .enlace {
     transition: none;
   }
   ::view-transition-group(*),
@@ -578,11 +606,13 @@
   .revelar,
   .revelar-hijos > *,
   .barra-eje,
-  .reticula-giro,
-  header.sticky {
+  .reticula-giro {
     animation: none !important;
     opacity: 1;
     translate: none;
+  }
+  header.sticky::after {
+    display: none;
   }
 }
 

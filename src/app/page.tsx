@@ -11,6 +11,7 @@ import { BUILD_NOW, resumenes } from "@/lib/content";
 import { ejes } from "@/lib/ejes";
 import { paises } from "@/lib/paises";
 import { resumenesPublicaciones } from "@/lib/publicaciones";
+import { esModeracion } from "@/lib/webinar-time";
 import { AgendaBreve } from "@/components/inicio/AgendaBreve";
 import { BarrasEjes } from "@/components/inicio/BarrasEjes";
 import { LineaDeTiempo } from "@/components/inicio/LineaDeTiempo";
@@ -41,10 +42,10 @@ const organizacion = {
   "@id": `${siteConfig.url}/#observatorio`,
   name: observatorio.name,
   alternateName: observatorio.shortName,
-  url: siteConfig.url,
+  url: `${siteConfig.url}/`,
   logo: `${siteConfig.url}/icon.png`,
   email: contact.email,
-  telephone: "+57 314 407 5302",
+  telephone: contact.phoneHref.slice(4),
   address: {
     "@type": "PostalAddress",
     addressCountry: "CO",
@@ -74,7 +75,7 @@ export default function Inicio() {
   const publicaciones = resumenesPublicaciones();
   const cifras = cifrasInicio(webinars, BUILD_NOW);
   const ejemplo = webinars.some((w) => w.ejemplo);
-  const ponentesPais = new Map(webinars.flatMap((w) => w.ponentes).map((p) => [p.nombre, p.pais]));
+  const ponentesPais = new Map(webinars.flatMap((w) => w.ponentes.filter((p) => !esModeracion(p))).map((p) => [p.nombre, p.pais]));
   const porPais = new Map<string, number>();
   for (const p of ponentesPais.values()) porPais.set(p, (porPais.get(p) ?? 0) + 1);
   const conteoPaises = [...porPais].map(([codigo, ponentes]) => ({ codigo, ponentes })).sort((x, y) => y.ponentes - x.ponentes);
@@ -96,7 +97,7 @@ export default function Inicio() {
           <div className="relative z-10 pt-16 pb-6 sm:pt-24 lg:max-w-[46rem] lg:pt-32 lg:pb-24">
             <p className="eyebrow text-gold">Observatorio de la {asociacion.acronym}</p>
             <h1 id="inicio-titulo" className="mt-8 font-display text-[clamp(2.75rem,7.4vw,7rem)] leading-[0.92] font-medium tracking-[-0.025em] text-balance">
-              Monitoreamos el trabajo en América Latina
+              Monitoreamos el trabajo en Sudamérica
             </h1>
             <p className="mt-8 max-w-[34rem] text-lg leading-relaxed text-paper/80">Legislación laboral, empleo y derecho colectivo, país por país.</p>
             <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
@@ -147,7 +148,7 @@ export default function Inicio() {
                 <span className="group-open/transcripcion:hidden">Leer la transcripción</span>
                 <span className="hidden group-open/transcripcion:inline">Ocultar la transcripción</span>
               </summary>
-              <div className="mt-5 max-h-80 space-y-4 overflow-y-auto border-l border-gold pr-2 pl-5 text-[0.9375rem] leading-relaxed text-navy">
+              <div tabIndex={0} role="region" aria-label="Transcripción del mensaje" className="mt-5 max-h-80 space-y-4 overflow-y-auto border-l border-gold pr-2 pl-5 text-[0.9375rem] leading-relaxed text-navy">
                 {mensaje.transcripcion.map((parrafo) => (
                   <p key={parrafo}>{parrafo}</p>
                 ))}
@@ -177,7 +178,7 @@ export default function Inicio() {
                 alt={v.alt}
                 className="sombra-larga aspect-[4/5] w-full max-w-sm object-cover object-top"
               />
-              <p className="mt-8 text-sm font-semibold tracking-wide text-blue uppercase">{v.role}</p>
+              <p className="mt-8 text-sm font-semibold text-blue">{v.role}</p>
               <h2 id={v.id} className="mt-4 font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.04] text-balance text-navy">
                 {v.nombre}
               </h2>
@@ -191,20 +192,19 @@ export default function Inicio() {
       <section id="lineas" aria-labelledby="ambitos" className="scroll-mt-20 bg-paper">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
           <div className="revelar flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <h2 id="ambitos" className="titular max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] text-balance text-navy">
+            <h2 id="ambitos" className="titular max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
               Líneas de investigación
             </h2>
-            <p className="max-w-sm text-base leading-relaxed text-muted">Lo que el Observatorio investiga en los países de América Latina.</p>
+            <p className="max-w-sm text-base leading-relaxed text-muted">Lo que el Observatorio investiga en los países de Sudamérica.</p>
           </div>
 
           <div className="revelar-hijos mt-14 grid gap-5 lg:grid-cols-3 lg:gap-6">
             {ambitos.map((a) => {
               const Icono = iconosAmbito[a.icono as keyof typeof iconosAmbito];
               return (
-                <article key={a.slug} className="group relative flex flex-col overflow-hidden rounded-sm border border-rule bg-card p-7 transition-colors duration-300 hover:border-navy/30 sm:p-9">
-                  <span aria-hidden className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-blue transition-transform duration-500 ease-out group-hover:scale-x-100 motion-reduce:transition-none" />
+                <article key={a.slug} className="relative flex flex-col overflow-hidden rounded-sm border border-rule bg-card p-7 sm:p-9">
                   <div className="flex items-center justify-between">
-                    <span className="grid size-14 place-items-center rounded-full border border-navy/15 text-navy transition-colors duration-300 group-hover:border-navy group-hover:bg-navy group-hover:text-paper">
+                    <span className="grid size-14 place-items-center rounded-full border border-navy/15 text-navy">
                       <Icono className="size-6" strokeWidth={1.5} aria-hidden />
                     </span>
                     <span className="tnum text-sm text-muted">{a.temas.length} temas</span>
@@ -229,7 +229,7 @@ export default function Inicio() {
       <section aria-labelledby="cifras-inicio" className="bg-card">
         <div className="mx-auto max-w-7xl px-5 py-20 sm:py-28 lg:px-8">
           <div className="revelar flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 id="cifras-inicio" className="max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] text-balance text-navy">
+            <h2 id="cifras-inicio" className="max-w-xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
               Lo que el programa ha reunido hasta hoy
             </h2>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
@@ -243,10 +243,10 @@ export default function Inicio() {
               .filter((c) => c.valor != null)
               .map((c) => (
                 <div key={c.label} className="flex flex-col border-b border-rule py-8 sm:border-b-0 sm:border-l sm:px-8 sm:first:border-l-0 sm:first:pl-0">
+                  <dt className="order-2 mt-6 text-base font-medium text-navy">{c.label}</dt>
                   <dd className="order-1 font-display text-[clamp(5rem,11vw,9.5rem)] leading-[0.78] tracking-[-0.03em] text-navy">
                     <Contador valor={c.valor!} />
                   </dd>
-                  <dt className="order-2 mt-6 text-base font-medium text-navy">{c.label}</dt>
                   <dd className="order-3 mt-1.5 text-xs leading-snug text-muted">
                     {c.fuente}
                     {c.fecha ? `, ${fechaCorta(c.fecha)}` : ""}
@@ -255,6 +255,11 @@ export default function Inicio() {
                 </div>
               ))}
           </dl>
+          {cifras.some((c) => c.valor == null) && (
+            <p className="mt-6 text-xs text-muted">
+              Datos pendientes de fuente: {cifras.filter((c) => c.valor == null).map((c) => c.label.toLowerCase()).join(", ")}.
+            </p>
+          )}
 
         </div>
       </section>
@@ -265,12 +270,12 @@ export default function Inicio() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <div>
               <p className="eyebrow text-blue">Tablero</p>
-              <h2 id="tablero" className="titular mt-5 max-w-2xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] text-balance text-navy">
+              <h2 id="tablero" className="titular mt-5 max-w-2xl font-display text-[clamp(2.25rem,4.6vw,3.75rem)] leading-[1.02] tracking-[-0.02em] text-balance text-navy">
                 El programa, observado
               </h2>
             </div>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
-              Calendario, temas y procedencia de los ponentes, calculados con el contenido publicado en este sitio.
+              Calendario, temas y procedencia de los ponentes, calculados con el contenido publicado en este sitio. Corte: {fechaCorta(cifras[0].fecha!)}.
               {ejemplo && " Hoy muestra contenido de ejemplo."}
             </p>
           </div>
@@ -340,7 +345,7 @@ export default function Inicio() {
                   <Link href={`/programa-academico?eje=${e.slug}`} className="group flex items-center gap-4 py-4">
                     <span aria-hidden className="size-2.5 shrink-0 rounded-full" style={{ background: e.color }} />
                     <span className="font-serif text-xl text-navy">{e.nombre}</span>
-                    <span className="ml-auto inline-flex items-center gap-1.5 text-sm text-blue transition-transform duration-200 group-hover:translate-x-0.5">
+                    <span className="ml-auto inline-flex items-center gap-1.5 text-sm text-blue transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none">
                       Ver sesiones
                       <ArrowRight className="size-3.5" aria-hidden />
                     </span>
@@ -360,7 +365,7 @@ export default function Inicio() {
             <h2 id="agenda" className="titular font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.05] text-navy">
               Agenda
             </h2>
-            <Link href="/programa-academico" className="text-sm font-semibold text-blue hover:underline">
+            <Link href="/programa-academico" className="enlace text-sm font-semibold text-blue">
               Todo el programa
             </Link>
           </div>
@@ -374,7 +379,7 @@ export default function Inicio() {
             <h2 id="publicaciones-inicio" className="titular font-display text-[clamp(1.9rem,3.2vw,2.6rem)] leading-[1.05] text-navy">
               Publicaciones
             </h2>
-            <Link href="/publicaciones" className="text-sm font-semibold text-blue hover:underline">
+            <Link href="/publicaciones" className="enlace text-sm font-semibold text-blue">
               Ver todas
             </Link>
           </div>

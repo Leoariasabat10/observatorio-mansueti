@@ -19,8 +19,10 @@ export async function generateMetadata({ params }: PageProps<"/paises/[pais]">):
   if (!p) return {};
   return {
     title: `${p.nombre}: Derecho del Trabajo y Seguridad Social`,
-    description: `${p.nombre} en la ${asociacion.name} (${asociacion.acronym}): delegados, ponencias, análisis de Latitud Sudamericana, actualidad laboral y agenda.`,
+    description: `Derecho del Trabajo y de la Seguridad Social en ${p.nombre}: lo que la ${asociacion.acronym} y su Observatorio han publicado sobre el país.`,
     alternates: { canonical: `/paises/${p.slug}` },
+    // A country with a single item is a thin page: reachable, not indexed (programmatic SEO).
+    ...(p.datos.total < 2 && { robots: { index: false, follow: true } }),
   };
 }
 

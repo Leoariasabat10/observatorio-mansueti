@@ -11,6 +11,8 @@ const ANCHO = 256;
 export function useVistaPrevia() {
   const ref = useRef<HTMLDivElement>(null);
   const [slug, setSlug] = useState<string | null>(null);
+  // Kept mounted after leave so the fade-out has a poster to fade (exit animation).
+  const [visible, setVisible] = useState(false);
 
   const colocar = (x: number, y: number) => {
     const el = ref.current;
@@ -24,16 +26,18 @@ export function useVistaPrevia() {
   return {
     ref,
     slug,
+    visible,
     fila: (s: string) => ({
       onPointerEnter: (e: PointerEvent) => {
         if (e.pointerType !== "mouse" || !window.matchMedia(finoQuery).matches) return;
         colocar(e.clientX, e.clientY);
         setSlug(s);
+        setVisible(true);
       },
       onPointerMove: (e: PointerEvent) => {
         if (e.pointerType === "mouse") colocar(e.clientX, e.clientY);
       },
-      onPointerLeave: () => setSlug(null),
+      onPointerLeave: () => setVisible(false),
     }),
     titulo: (s: string) => ({
       onFocus: (e: FocusEvent<HTMLElement>) => {
@@ -41,8 +45,9 @@ export function useVistaPrevia() {
         const r = e.currentTarget.closest("li")!.getBoundingClientRect();
         colocar(r.right - ANCHO - 260, r.top + r.height / 2);
         setSlug(s);
+        setVisible(true);
       },
-      onBlur: () => setSlug(null),
+      onBlur: () => setVisible(false),
     }),
   };
 }

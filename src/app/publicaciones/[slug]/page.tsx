@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/publicaciones/[sl
     title: p.titulo,
     description: p.resumen,
     alternates: { canonical: `/publicaciones/${p.slug}` },
-    openGraph: { type: "article", title: p.titulo, description: p.resumen, ...(p.portada && { images: [{ url: p.portada, alt: p.portadaAlt }] }) },
+    openGraph: { type: "article", url: `/publicaciones/${p.slug}`, siteName: "ASDTSS", locale: "es_CO", title: p.titulo, description: p.resumen, ...(p.portada && { images: [{ url: p.portada, alt: p.portadaAlt }] }) },
     ...(p.ejemplo && { robots: { index: false, follow: true } }),
   };
 }

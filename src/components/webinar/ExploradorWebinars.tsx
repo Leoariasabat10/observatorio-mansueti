@@ -58,7 +58,7 @@ export function ExploradorWebinars({ webinars, buildNow }: { webinars: WebinarRe
   }
 
   const actualizar = (f: Filtro | null, j: string | null) => setUrl({ estado: f, eje: j });
-  const { ref: vistaRef, slug: vistaSlug, fila, titulo } = useVistaPrevia();
+  const { ref: vistaRef, slug: vistaSlug, visible, fila, titulo } = useVistaPrevia();
   const enVista = webinars.find((w) => w.slug === vistaSlug);
 
   return (
@@ -152,7 +152,7 @@ export function ExploradorWebinars({ webinars, buildNow }: { webinars: WebinarRe
         </div>
       )}
 
-      <div ref={vistaRef} aria-hidden className="vista-previa pointer-events-none fixed top-0 left-0 z-30 w-64" data-visible={enVista ? "" : undefined}>
+      <div ref={vistaRef} aria-hidden className="vista-previa pointer-events-none fixed top-0 left-0 z-30 w-64" data-visible={visible && enVista ? "" : undefined}>
         {enVista && <Afiche w={enVista} className="sombra-larga" />}
       </div>
     </section>

@@ -68,7 +68,7 @@ export function Footer() {
               <a href={contact.whatsapp} target="_blank" rel="noopener" className={link}>WhatsApp {contact.phoneDisplay}</a>
             </p>
             <p>
-              <a href={`mailto:${contact.email}`} className={`${link} break-all`}>{contact.email}</a>
+              <a href={`mailto:${contact.email}`} className={`${link} [overflow-wrap:anywhere]`}>{contact.email}</a>
             </p>
           </address>
           <h2 className={`${heading} mt-10`}>La Asociación ({asociacion.acronym})</h2>

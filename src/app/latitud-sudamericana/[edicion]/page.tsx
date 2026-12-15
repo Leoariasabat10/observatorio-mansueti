@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/latitud-sudameric
   const slug = (await params).edicion;
   const e = getEdiciones().find((x) => x.slug === slug);
   if (!e) return {};
-  return { title: `${e.etiqueta} · Latitud Sudamericana`, description: e.titulo, alternates: { canonical: `/latitud-sudamericana/${e.slug}` } };
+  return { title: `${e.etiqueta} · Latitud Sudamericana`, description: `${e.etiqueta} de Latitud Sudamericana, magazine digital de la ASDTSS. ${e.titulo}: ${new Set(e.articulos.map((a) => a.pais)).size} países.`, alternates: { canonical: `/latitud-sudamericana/${e.slug}` } };
 }
 
 export default async function Edicion({ params }: PageProps<"/latitud-sudamericana/[edicion]">) {

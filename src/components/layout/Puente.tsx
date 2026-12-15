@@ -35,7 +35,7 @@ function Puente({ id, oscuro, marca, titulo, texto, cta, href, tipo, enlaces }: 
                   <span className={`block font-display text-[1.45rem] leading-tight ${oscuro ? "" : "text-navy"}`}>{e.label}</span>
                   <span className={`mt-1 block text-sm ${oscuro ? "text-paper/70" : "text-muted"}`}>{e.nota}</span>
                 </span>
-                <ArrowRight className={`size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 ${oscuro ? "text-gold" : "text-blue"}`} aria-hidden />
+                <ArrowRight className={`size-5 shrink-0 transition-transform duration-300 group-hover:translate-x-1 motion-reduce:transition-none ${oscuro ? "text-gold" : "text-blue"}`} aria-hidden />
               </Link>
             </li>
           ))}

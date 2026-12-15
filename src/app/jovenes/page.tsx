@@ -27,7 +27,7 @@ export default function Jovenes() {
       <section aria-labelledby="jovenes-titulo" className="graticula border-b border-rule bg-card">
         <div className="mx-auto grid max-w-7xl gap-8 px-5 pt-14 pb-12 sm:pt-20 lg:grid-cols-12 lg:items-end lg:gap-10 lg:px-8 lg:pt-24 lg:pb-16">
           <div className="lg:col-span-8">
-            <p className="text-sm font-semibold tracking-[0.14em] text-blue uppercase">Estudiantes y nuevos profesionales</p>
+            <p className="eyebrow text-blue">Estudiantes y nuevos profesionales</p>
             <h1 id="jovenes-titulo" className="mt-4 font-display text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.95] tracking-[-0.02em] text-balance text-navy">
               El trabajo del futuro se piensa hoy
             </h1>

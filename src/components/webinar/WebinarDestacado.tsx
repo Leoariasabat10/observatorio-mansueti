@@ -44,7 +44,7 @@ export function WebinarDestacado({ webinars, buildNow }: { webinars: WebinarResu
       <div className="relative mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:py-16 lg:grid-cols-12 lg:items-center lg:gap-16 lg:px-8 lg:py-20">
         <Link href={href} className="group order-last block w-full max-w-[17rem] sm:max-w-xs lg:order-none lg:col-span-5 lg:max-w-none" tabIndex={-1} aria-hidden>
           <ViewTransition name={`afiche-${w.slug}`} share="morph" default="none">
-            <Afiche w={w} priority className="sombra-larga transition-transform duration-500 ease-[cubic-bezier(.23,1,.32,1)] group-hover:-translate-y-1" />
+            <Afiche w={w} priority className="sombra-larga" />
           </ViewTransition>
         </Link>
 
@@ -103,7 +103,7 @@ export function WebinarDestacado({ webinars, buildNow }: { webinars: WebinarResu
                 href={accion.href}
                 target="_blank"
                 rel="noopener"
-                className="inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-semibold text-navy transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-white"
               >
                 {accion.label}
                 <ArrowUpRight className="size-4" aria-hidden />

@@ -20,7 +20,7 @@ export function Acceso({ w, vivo = false, className = "" }: { w: Pick<WebinarRes
           href={whatsapp}
           target="_blank"
           rel="noopener"
-          className="mt-4 inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-semibold text-navy transition-[background-color,transform] duration-200 hover:bg-white active:scale-[0.98]"
+          className="mt-4 inline-flex items-center justify-center gap-2 rounded-sm bg-gold px-6 py-3.5 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-white"
         >
           <MessageCircle className="size-4" aria-hidden />
           Pedir el enlace ahora

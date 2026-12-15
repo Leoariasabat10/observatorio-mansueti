@@ -94,7 +94,7 @@ export const navAsociacion = [
   { label: "Actividades y eventos", href: "/asociacion/actividades" },
   { label: "Multimedia", href: "/asociacion/multimedia" },
   { label: "Creación", href: "/trayectoria" },
-  { label: "Contacto", href: "/asociacion#contacto" },
+  { label: "Contacto", href: "/asociacion#contacto-asociacion" },
 ] as const;
 
 // Pages that belong to the ASDTSS (not to the Observatorio): header and footer switch identity here.

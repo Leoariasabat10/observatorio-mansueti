@@ -19,6 +19,7 @@ export function CatalogoPublicaciones({ publicaciones }: { publicaciones: Public
   const anio = anios.includes(aq) ? aq : null;
 
   const base = publicaciones.filter((p) => (!eje || p.ejes.includes(eje)) && (!anio || p.anio === anio));
+  const baseEje = publicaciones.filter((p) => (!categoria || p.categoria === categoria) && (!anio || p.anio === anio));
   const visibles = base.filter((p) => !categoria || p.categoria === categoria);
   const porAnio = new Map<number, PublicacionResumen[]>();
   for (const p of visibles) porAnio.set(p.anio, [...(porAnio.get(p.anio) ?? []), p]);
@@ -68,6 +69,7 @@ export function CatalogoPublicaciones({ publicaciones }: { publicaciones: Public
                 >
                   {e.color && <span aria-hidden className="size-2 rounded-full" style={{ background: e.color }} />}
                   {e.nombre}
+                  {e.slug && <span className="tnum text-xs text-muted">{baseEje.filter((p) => p.ejes.includes(e.slug!)).length}</span>}
                 </button>
               );
             })}
@@ -77,7 +79,7 @@ export function CatalogoPublicaciones({ publicaciones }: { publicaciones: Public
             <select
               value={anio ?? ""}
               onChange={(ev) => actualizar({ anio: ev.target.value || null })}
-              className="rounded-sm border border-rule bg-card px-3 py-2 text-base font-semibold text-navy sm:text-sm"
+              className="rounded-sm border border-rule bg-card px-3 py-2 text-base font-semibold text-navy sm:pointer-fine:text-sm"
             >
               <option value="">Todos</option>
               {anios.map((a) => (
@@ -90,7 +92,7 @@ export function CatalogoPublicaciones({ publicaciones }: { publicaciones: Public
         </div>
       </div>
 
-      <p aria-live="polite" className="sr-only">
+      <p aria-live="polite" className="tnum mt-6 text-sm text-muted">
         {visibles.length === 1 ? "1 publicación" : `${visibles.length} publicaciones`}
       </p>
 
@@ -104,6 +106,11 @@ export function CatalogoPublicaciones({ publicaciones }: { publicaciones: Public
           >
             Quitar los filtros
           </button>
+          {anio && publicaciones.some((p) => (!eje || p.ejes.includes(eje)) && (!categoria || p.categoria === categoria)) && (
+            <button type="button" onClick={() => actualizar({ anio: null })} className="enlace ml-6 text-sm font-semibold text-navy">
+              Ver todos los años
+            </button>
+          )}
         </div>
       ) : (
         [...porAnio].map(([a, items]) => (
