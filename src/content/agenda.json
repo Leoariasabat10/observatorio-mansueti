@@ -1,6 +1,16 @@
 {
   "eventos": [
     {
+      "nombre": "Conversatorio Internacional. El derecho del trabajo en transformación mundial: balance 2026 y perspectivas 2027",
+      "fecha": "2026-12-21",
+      "hora": "14:00",
+      "zona": "hora de Colombia (UTC−5)",
+      "modalidad": "virtual",
+      "organizador": "Asociación Sudamericana de Derecho del Trabajo y de la Seguridad Social (ASDTSS)",
+      "descripcion": "Diez expositores de Argentina, Brasil, Colombia, El Salvador, Guatemala y México, por Zoom.",
+      "enlace": "https://asociacionsudamericanaderechodeltrabajoydelaseguridadsocial.com/programa-academico/2026-12-21-derecho-del-trabajo-balance-2026"
+    },
+    {
       "nombre": "6.º Congreso Mundial CIELO Laboral",
       "fecha": "2026-12-02",
       "fechaFin": "2026-12-04",

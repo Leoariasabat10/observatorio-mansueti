@@ -20,6 +20,7 @@ export type Webinar = {
   start: number;
   end: number;
   duracionMin: number;
+  duracionEstimada: boolean; // end time not announced: duracionMin only drives the "live" state and is never shown
   ejes: string[];
   modalidad: Modalidad;
   plataforma?: string;
@@ -28,6 +29,7 @@ export type Webinar = {
   ponentes: Ponente[];
   afiche?: string;
   aficheAlt?: string;
+  aficheAlto?: number; // poster height at 800 px wide, when it is not 4:5 (1000)
   inscripcion?: string;
   reunion?: string; // direct join link (Teams, Zoom, Meet), shown as "Unirse"
   acceso?: string; // how to join when there is no public link
@@ -98,6 +100,7 @@ function parse(file: string): Webinar {
     start,
     end: start + duracionMin * 60_000,
     duracionMin,
+    duracionEstimada: d.duracionEstimada === true,
     ejes: ejesW,
     modalidad,
     plataforma: str("plataforma"),
@@ -106,6 +109,7 @@ function parse(file: string): Webinar {
     ponentes,
     afiche,
     aficheAlt: str("aficheAlt"),
+    aficheAlto: d.aficheAlto ? Number(d.aficheAlto) : undefined,
     inscripcion: str("inscripcion"),
     reunion: str("reunion"),
     acceso: str("acceso"),

@@ -20,7 +20,8 @@ export function ProgramaEnCifras({ webinars }: { webinars: WebinarResumen[] }) {
     ...(webinars.length > 1 ? [{ label: "Sesiones en el programa", valor: webinars.length }] : []),
     { label: "Ponentes", valor: ponentes.size },
     { label: "Países de los ponentes", valor: porPais.size },
-    { label: "Horas programadas", valor: horas },
+    // Only when every session has a confirmed length: the figure must be exact.
+    ...(webinars.some((w) => w.duracionEstimada) ? [] : [{ label: "Horas programadas", valor: horas }]),
   ];
   const unoPorPais = conteo.every((c) => c.ponentes === 1);
 

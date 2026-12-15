@@ -54,7 +54,7 @@ function jsonLd(w: Webinar) {
     name: w.titulo,
     description: w.resumen,
     startDate: `${w.fecha}T${w.hora}:00-05:00`,
-    endDate: new Date(w.end).toISOString(),
+    ...(!w.duracionEstimada && { endDate: new Date(w.end).toISOString() }),
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: `https://schema.org/${modo}`,
     location: w.modalidad === "virtual" ? virtual : w.modalidad === "presencial" ? fisico : [virtual, fisico],
@@ -131,7 +131,7 @@ export default async function WebinarPage({ params }: PageProps<"/programa-acade
                   <time dateTime={new Date(w.start).toISOString()}>
                     {cap(fechaLarga(w.start))}
                     <span className="block font-semibold">
-                      {horaBogota(w.start)}, hora de Bogotá, {w.duracionMin} minutos
+                      {horaBogota(w.start)}, hora de Bogotá{!w.duracionEstimada && `, ${w.duracionMin} minutos`}
                     </span>
                   </time>
                 </p>

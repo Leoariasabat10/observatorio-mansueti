@@ -7,7 +7,7 @@ import { ejePorSlug } from "@/lib/ejes";
 import { fechaDia, fechaMes, horaBogota } from "@/lib/webinar-time";
 
 type Props = {
-  w: Pick<WebinarResumen, "titulo" | "start" | "ejes" | "afiche" | "aficheAlt">;
+  w: Pick<WebinarResumen, "titulo" | "start" | "ejes" | "afiche" | "aficheAlt" | "aficheAlto">;
   size?: "thumb" | "full";
   priority?: boolean;
   className?: string;
@@ -31,11 +31,13 @@ export function Afiche({ w, size = "full", priority = false, className = "" }: P
         sizes={sizes}
         alt={w.aficheAlt ?? ""}
         width={800}
-        height={1000}
+        height={w.aficheAlto ?? 1000}
         decoding="async"
         loading={priority ? "eager" : "lazy"}
         fetchPriority={priority ? "high" : "auto"}
-        className={`aspect-[4/5] w-full rounded-sm object-cover ${className}`}
+        // Thumbnails share one 4:5 frame; the full poster keeps its own proportion so the QR code is never cropped.
+        style={{ aspectRatio: size === "thumb" ? "4 / 5" : `800 / ${w.aficheAlto ?? 1000}` }}
+        className={`w-full rounded-sm object-cover object-top ${className}`}
       />
     );
   }
