@@ -8,7 +8,7 @@ duracionEstimada: true
 ejes: [legislacion-laboral]
 modalidad: virtual
 plataforma: Zoom
-resumen: "Conversatorio Internacional de la ASDTSS, lunes 21 de diciembre a las 2:00 p. m. (hora de Colombia), por Zoom: diez expositores de seis países de América Latina."
+resumen: "Conversatorio Internacional de la ASDTSS, lunes 21 de diciembre a las 2:00 p. m. (hora de Colombia), por Zoom: diez expositores de siete países de América Latina."
 ponentes:
   - { nombre: "Juana María Montenegro Cantillo", rol: "Ponente", institucion: "ASDTSS", pais: CO }
   - { nombre: "Mauricio César Arese", rol: "Ponente", institucion: "ASDTSS", pais: AR }
@@ -16,10 +16,10 @@ ponentes:
   - { nombre: "Matías Cremonte", rol: "Ponente", institucion: "ALAL", pais: AR }
   - { nombre: "Jorge Boucinhas Filho", rol: "Ponente", institucion: "SIDTSS", pais: BR }
   - { nombre: "Carolina Moran", rol: "Ponente", institucion: "AIDTSS", pais: SV }
-  - { nombre: "Eduardo Perez Avid", rol: "Ponente", institucion: "AIDTSS", pais: SV }
+  - { nombre: "Eduardo Pérez Avid", rol: "Ponente", institucion: "AIDTSS", pais: PY }
   - { nombre: "Federico Anaya Ojeda", rol: "Ponente", institucion: "ILTRAS", pais: MX }
-  - { nombre: "Augusto Valenzuela Herrera", rol: "Ponente", institucion: "ASGUATRA", pais: GT }
-  - { nombre: "Mario Luis Roman Coto", rol: "Ponente", institucion: "ASGUATRA", pais: GT }
+  - { nombre: "Augusto Valenzuela Herrera", rol: "Ponente", institucion: "Asociación Centroamericana del Derecho del Trabajo y la Seguridad Social", pais: GT }
+  - { nombre: "Mario Luis Román Coto", rol: "Ponente", institucion: "Asociación Centroamericana del Derecho del Trabajo y la Seguridad Social", pais: GT }
 reunion: "https://us06web.zoom.us/j/82767091600"
 afiche: "/afiches/2026-12-21-derecho-del-trabajo-balance-2026.webp"
 aficheAlto: 1132

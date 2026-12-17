@@ -3,7 +3,7 @@
 // Guía para editar: docs/asociacion/GUIA-PUBLICAR.md. Separado del Observatorio a propósito: sus listados no se mezclan.
 import fs from "node:fs";
 import path from "node:path";
-import { leerMarkdown } from "@/lib/content";
+import { getWebinar, leerMarkdown } from "@/lib/content";
 import { paises } from "@/lib/paises";
 
 export const TIPOS = {
@@ -21,7 +21,7 @@ export const TIPOS = {
 export type Tipo = keyof typeof TIPOS;
 
 export type Imagen = { src: string; alt: string };
-export type Participante = { nombre: string; rol?: string; pais?: string };
+export type Participante = { nombre: string; rol?: string; institucion?: string; pais?: string };
 export type Video = {
   youtube?: string; // id de 11 caracteres del video en YouTube
   archivo?: string; // o un MP4 propio (ruta en public/ o URL completa)
@@ -83,7 +83,9 @@ function parse(file: string): Actividad & { estado: string } {
     if (v.youtube || v.archivo) video = { youtube: v.youtube, archivo: v.archivo, poster: v.poster, duracion: v.duracion, subido: dia(v.subido) ?? fail(`falta "video.subido"`) };
   }
 
-  const participantes: Participante[] = Array.isArray(d.participantes) ? d.participantes : [];
+  const participantes: Participante[] = Array.isArray(d.participantes)
+    ? d.participantes
+    : (getWebinar(str("evento_observatorio") ?? "")?.ponentes ?? []); // sin lista propia: los ponentes del evento enlazado
   for (const p of participantes) {
     if (!p.nombre) fail(`cada participante necesita "nombre"`);
     if (p.pais && !paises[p.pais]) fail(`país "${p.pais}" de ${p.nombre} no está en src/lib/paises.ts`);

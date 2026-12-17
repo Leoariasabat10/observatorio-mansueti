@@ -182,7 +182,7 @@ export default async function ActividadPage({ params }: PageProps<"/asociacion/a
                   {ponentes.map((p) => (
                     <li key={p.nombre} className="border-b border-rule py-3">
                       <p className="font-semibold text-navy">{p.nombre}</p>
-                      {p.pais && <p className="text-sm text-muted">{paises[p.pais]?.nombre}</p>}
+                      {(p.institucion || p.pais) && <p className="text-sm text-muted">{[p.institucion, p.pais && paises[p.pais]?.nombre].filter(Boolean).join(", ")}</p>}
                     </li>
                   ))}
                 </ul>
