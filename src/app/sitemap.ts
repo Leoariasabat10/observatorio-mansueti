@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/asociacion/nosotros`, priority: 0.7 },
     { url: `${siteConfig.url}/asociacion/actividades`, priority: 0.8 },
     { url: `${siteConfig.url}/asociacion/multimedia`, priority: 0.6 },
+    { url: `${siteConfig.url}/asociacion/seguridad-social`, priority: 0.7 },
     ...getActividades().map((a) => ({
       url: `${siteConfig.url}${urlActividad(a.slug)}`,
       lastModified: new Date(a.video?.subido ?? a.publicarDesde ?? a.fecha),
@@ -60,6 +61,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteConfig.url}/actualidad`, priority: 0.8 },
     { url: `${siteConfig.url}/publicaciones`, priority: 0.8 },
     { url: `${siteConfig.url}/jovenes`, priority: 0.7 },
+    { url: `${siteConfig.url}/seguridad-social`, priority: 0.8 },
     { url: `${siteConfig.url}/tratamiento-de-datos`, priority: 0.2 },
     ...getActualidad()
       .filter((n) => !n.ejemplo)

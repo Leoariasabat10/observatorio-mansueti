@@ -70,7 +70,7 @@ export function Header() {
             <Link href={asociacion.url} className="flex min-w-0 items-center gap-3">
               <span className="font-display text-[1.7rem] leading-none font-medium tracking-[0.02em] text-heritage sm:text-[2rem]">{asociacion.acronym}</span>
               <span className="min-w-0 border-l border-rule pl-3 text-[0.78rem] leading-snug text-navy sm:text-[0.85rem]">
-                <span className="block max-w-[17rem] font-semibold">{asociacion.name}</span>
+                <span className="block max-w-[15.5rem] font-semibold">{asociacion.name}</span>
                 <span className="sr-only">, inicio de la Asociación</span>
               </span>
             </Link>
@@ -88,9 +88,9 @@ export function Header() {
           )}
 
           <nav aria-label="Principal" className="hidden xl:block">
-            <ul className="flex items-center gap-5 whitespace-nowrap 2xl:gap-8">
+            <ul className="flex items-center gap-3.5 whitespace-nowrap 2xl:gap-8">
               {principal.map((item) => (
-                <li key={item.href}>
+                <li key={item.href} className="shrink-0">
                   <Link href={item.href} aria-current={current(item.href)} className="nav-link">
                     {item.label}
                   </Link>
@@ -106,7 +106,8 @@ export function Header() {
             className="hidden shrink-0 items-center gap-2 rounded-sm bg-navy px-4 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-blue xl:inline-flex"
           >
             <MessageCircle className="size-4" aria-hidden />
-            WhatsApp
+            {/* Icon-only below 2xl: the Asociación's seven links need the room. */}
+            <span className="sr-only 2xl:not-sr-only">WhatsApp</span>
           </a>
 
           <button
@@ -135,11 +136,13 @@ export function Header() {
         </nav>
 
         <nav aria-label="Secciones editoriales" hidden={enAsociacion} className="hidden border-t border-rule bg-paper lg:block">
-          <ul className="mx-auto flex max-w-7xl items-center gap-10 px-8 whitespace-nowrap">
+          <ul className="mx-auto flex max-w-7xl items-center gap-7 px-8 whitespace-nowrap 2xl:gap-10">
             {navSecciones.map((item) => (
-              <li key={item.href}>
+              <li key={item.href} className="shrink-0">
+                {/* Six sections fit in one row only with the short labels below 2xl. */}
                 <Link href={item.href} aria-current={current(item.href)} className="nav-link inline-block py-2.5 text-[0.9rem]">
-                  {item.label}
+                  <span className="2xl:hidden">{item.corto}</span>
+                  <span className="hidden 2xl:inline">{item.label}</span>
                 </Link>
               </li>
             ))}

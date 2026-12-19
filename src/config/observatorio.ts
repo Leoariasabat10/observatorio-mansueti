@@ -85,6 +85,7 @@ export const navSecciones = [
   { label: "Latitud Sudamericana: Pensamiento Jurídico", corto: "Latitud Sudamericana", href: "/latitud-sudamericana" },
   { label: "Agenda Laboral Internacional", corto: "Agenda Laboral", href: "/agenda-laboral-internacional" },
   { label: "Jóvenes", corto: "Jóvenes", href: "/jovenes" },
+  { label: "Seguridad Social", corto: "Seguridad Social", href: "/seguridad-social" },
 ] as const;
 
 // Navegación propia de la Asociación: el encabezado la usa en /asociacion/* (identidad separada del Observatorio).
@@ -93,6 +94,7 @@ export const navAsociacion = [
   { label: "Nosotros", href: "/asociacion/nosotros" },
   { label: "Actividades y eventos", href: "/asociacion/actividades" },
   { label: "Multimedia", href: "/asociacion/multimedia" },
+  { label: "Seguridad Social", href: "/asociacion/seguridad-social" },
   { label: "Creación", href: "/trayectoria" },
   { label: "Contacto", href: "/asociacion#contacto-asociacion" },
 ] as const;
